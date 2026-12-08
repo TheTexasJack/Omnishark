@@ -2,6 +2,11 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.3.1 (2026-12-08)
+
+- The campaign name, THE GLASSHOUSE PROTOCOL, sits beside OMNISHARK in the top bar of every screen.
+- Idle: MIRRORSMOKE MERCENARY COMPANY in the centre of the top bar, and LANDSHARKS under the logo.
+
 ## v0.3.0 (2026-12-08)
 
 Hand entry for enemies, and the faction names go blank.

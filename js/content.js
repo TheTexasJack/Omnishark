@@ -7,8 +7,8 @@
 
   OMS.CONTENT = {
     title: 'OMNISHARK',
-    campaign: '<BLANK>',
-    ship: '<BLANK>',
+    campaign: 'THE GLASSHOUSE PROTOCOL',
+    ship: 'MIRRORSMOKE MERCENARY COMPANY',   // centre of the Idle top bar: the company
 
     // The TV screens, in control-page order.
     screens: [
@@ -47,7 +47,7 @@
     },
 
     rock: {
-      name: '<BLANK>',
+      name: 'LANDSHARKS',
       status: '<BLANK>',
       lines: ['<BLANK>']
     },

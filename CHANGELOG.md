@@ -2,6 +2,10 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.4.5 (2026-12-08)
+
+- New: a small "Created by Pyric Seed Software" credit with the Pyric Seed wordmark at the very bottom of the GM control page.  It never shows on the TV.
+
 ## v0.4.4 (2026-12-08)
 
 - New: EDIT IDLE TEXT on the Idle screen card.  One box per Idle word: campaign, company, the three lines under the logo, the tracker title, each step's label, name, and detail, the not-done and done words, the four strip boxes, and the counter label.  A blank box shows the starting word.  Kept by RESET SESSION and saved by SAVE SETUP TO FILE (`state.idle`).

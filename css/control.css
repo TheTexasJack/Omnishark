@@ -29,6 +29,9 @@ select{min-width:0;flex:1;max-width:100%}
 .stepper output{min-width:70px;text-align:center;font-size:22px;color:var(--accent)}
 .hint{margin:0 0 12px;color:var(--dim);font-size:14px;line-height:1.5}
 .foot{padding:12px 20px 24px;color:var(--dim);font-size:13px}
+/* Studio credit: GM control page only, never on the TV */
+.credit{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;font-size:11px;letter-spacing:.04em;opacity:.75}
+.credit img{height:32px;width:auto}
 .wide{grid-column:1/-1}
 .say{display:flex;gap:10px;margin:12px 0}
 .say input{flex:1;min-width:0;font:inherit;color:var(--text);background:#000;border:2px solid var(--line);min-height:52px;padding:0 14px}

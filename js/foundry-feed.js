@@ -7,7 +7,7 @@
      'a:...'   = a linked actor (player mechs), stays linked across scenes
      't:...'   = one token (enemies)
    A linked unit takes HP, heat, structure, stress, max values (unless the GM set their own MAX), ACTED, the active turn, and conditions
-   from Foundry.  Reveal levels, snapshots, LIVE, intel, overrides, and MITOSIS stay with the GM. */
+   from Foundry.  Reveal levels, snapshots, LIVE, intel, and overrides stay with the GM. */
 (function (root) {
   'use strict';
   var OMS = root.OMS = root.OMS || {};
@@ -55,7 +55,7 @@
     for (var k in d) b[k] = d[k];
     b.cls = norm(d.cls);
     b.template = norm(d.template);
-    b.faction = c.side === 'hostile' ? 'pirate' : 'kraven';
+    b.faction = c.side === 'hostile' ? 'pirate' : 'merc';
     return b;
   }
 

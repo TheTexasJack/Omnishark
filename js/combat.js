@@ -28,7 +28,7 @@
   OMS.combat = {
     defaultCombat: function () {
       return { encounterId: null, units: R.party.map(partyUnit), nextId: 1,
-        showSys: false, panoOnLock: false, show: { locks: true, mines: false, e17door: false, kraven: false } };
+        showSys: false, panoOnLock: false, show: { locks: false, mines: false, clock1: false, clock2: false } };
     },
 
     // Swap in an encounter's enemies.  The Lancers keep their current numbers.

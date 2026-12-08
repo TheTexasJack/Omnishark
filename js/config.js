@@ -4,7 +4,7 @@
   'use strict';
   var OMS = root.OMS = root.OMS || {};
 
-  OMS.VERSION = '0.1.0';
+  OMS.VERSION = '0.2.0';
 
   OMS.CONFIG = {
     // The TV is drawn on a fixed stage, then scaled to fit the window.  16:9 for a 1080p TV.
@@ -34,7 +34,7 @@
       fadeFloor: 0.25,         // opacity of the oldest line on screen
       ambientMinSeconds: 50,   // quiet ship-log trickle: random gap between lines
       ambientMaxSeconds: 90,
-      staticGlyphMs: 90        // how often REMNANT static scrambles
+      staticGlyphMs: 90        // how often <GLITCH> static scrambles
     },
 
     // Auto chatter from Foundry (js/chatter-auto.js, lines in js/barks.js)
@@ -51,9 +51,9 @@
       tauntChance: 0.4,          // on a hit, the attacker gloats instead of the target complaining
       killChance: 0.6,           // on a kill, the killer gloats; otherwise a friend of the fallen speaks
       contactHostileShare: 0.6,  // fight starts: the enemy talks about the party; otherwise the party's net talks
-      remnantChance: 0.12,       // big hits, structure, meltdowns, kills: REMNANT files a work order instead
+      glitchChance: 0.12,        // big hits, structure, meltdowns, kills: <GLITCH> speaks instead
       aiShare: 0.5,              // an enemy with an AI: how often the AI speaks instead of the pilot
-      workOrderFrom: 2292,       // REMNANT work order numbers are picked from this range
+      workOrderFrom: 2292,       // {wo} numbers are picked from this range
       workOrderSpread: 100,
       // Chance a trigger makes a line at all.  Unlisted triggers always do.
       chance: { hit: 0.7, cond: 0.8, turn: 0.35, round: 0.5 },
@@ -158,25 +158,25 @@
     // Takeovers
     takeover: {
       typeCharsPerSecond: 28,   // Incoming Transmission line
-      glitchMs: 900,            // REMNANT intrusion: how long the corruption runs before the work order slams in
+      glitchMs: 900,            // <GLITCH> intrusion: how long the corruption runs before the work order slams in
       stampAutoSeconds: 4,      // default auto-return for a reveal stamp
-      intrusionAutoSeconds: 8,  // default auto-return for a REMNANT intrusion
+      intrusionAutoSeconds: 8,  // default auto-return for a <GLITCH> intrusion
       driftSeconds: 14,         // Blackout SIGNAL LOST: how long R.O.C.K. takes to drift away
       autoMaxSeconds: 120       // highest auto-return the control page accepts
     },
 
-    // Session numbers for 5 December 2026.  Words for these live in js/content.js.
+    // Session numbers.  Words for these live in js/content.js.
     session: {
       locksTotal: 3,
       startRound: 1,
-      workOrderStart: 2288,
+      workOrderStart: 1,
       clocks: {
-        e17door: { segments: 5 },
-        kraven: { segments: 6 }
+        clock1: { segments: 4 },
+        clock2: { segments: 6 }
       },
       counters: {
-        mines: { start: 4, min: 0, max: 9 },
-        workOrders: { start: 6, min: 0, max: 99 }
+        mines: { start: 0, min: 0, max: 9 },
+        workOrders: { start: 0, min: 0, max: 99 }
       }
     }
   };

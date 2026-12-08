@@ -31,7 +31,7 @@
       scan: { slug: (OMS.WORLDS && OMS.WORLDS[0] && OMS.WORLDS[0].fields.slug) || '', id: 0 },   // planetary scan: which world, and a counter that replays the scan
       mmap: defaultMap(),   // mission map: which map, the current step, and the SHOW ON ADVANCE flash
       hold: false,          // TV shows R.O.C.K. on black and draws nothing new until RELEASE
-      takeover: { id: 0, type: 'alert', head: '', sub: '', tone: 'amber', backdrop: 'none', who: 'KRAVEN', line: '',
+      takeover: { id: 0, type: 'alert', head: '', sub: '', tone: 'amber', backdrop: 'none', who: 'MERC', line: '',
         drift: false, cut: true, auto: 0, until: 0, returnTo: 'idle' }
     };
   }

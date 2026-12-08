@@ -80,7 +80,7 @@ function aiName(actor) {
   return '';
 }
 
-// The actor's folder path, top folder first, like "Pirates" or "Hell's Kraven".  Picks the chatter voice.
+// The actor's folder path, top folder first, like "Pirates" or "Mercs".  Picks the chatter voice.
 function folderPath(token) {
   const base = token.baseActor || token.actor, out = [];
   for (let f = base && base.folder; f; f = f.folder) out.unshift(String(f.name || ''));

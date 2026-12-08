@@ -117,7 +117,7 @@
     for (var i = 0; i < n; i++) out += GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
     return out;
   }
-  // REMNANT static scrambles on its own timer.
+  // <GLITCH> static scrambles on its own timer.
   setInterval(function () {
     var list = document.querySelectorAll('.cl.static .cl-text');
     for (var i = 0; i < list.length; i++) list[i].textContent = staticText(list[i].getAttribute('data-n') | 0);
@@ -169,7 +169,7 @@
     if (iso) lines = lines.filter(function (L) { return L.who === iso; });
     else lines = lines.filter(function (L) { return !OMS.hudHides(s, L); });
     var isoSp = iso && C.speakers[iso];
-    $('railTitle').textContent = isoSp ? C.chatterIsolated + (iso === 'STATIC' ? 'REMNANT' : isoSp.tag) : C.chatterTitle;
+    $('railTitle').textContent = isoSp ? C.chatterIsolated + isoSp.tag : C.chatterTitle;
     $('rail').classList.toggle('isolated', !!isoSp);
     var log = $('railLog'), keep = {};
     lines.forEach(function (L) { keep[L.id] = true; });

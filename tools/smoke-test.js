@@ -59,12 +59,35 @@ check(new Set((C.briefs || []).map((b) => b.id)).size === (C.briefs || []).lengt
 
 // ---------- Combat ----------
 const RO = OMS.ROSTER || {};
-check((RO.party || []).length > 0, 'roster has a party');
 for (const p of RO.party || []) check(p.hp > 0 && p.heatcap > 0 && p.structure > 0 && p.stress > 0, `party ${p.id} has max values`);
 for (const [k, e] of Object.entries(RO.enemies || {})) {
   for (const s of ['hp', 'armor', 'structure', 'stress', 'evasion', 'edef', 'speed', 'sensors', 'save', 'heatcap']) check(typeof e.stats[s] === 'number', `enemy ${k} has ${s}`);
   check(Array.isArray(e.skills) && e.skills.length === 4, `enemy ${k} has four mech skills`);
-  check(['pirate', 'kraven'].includes(e.faction), `enemy ${k} has a known faction`);
+  check(['pirate', 'merc', 'hostile'].includes(e.faction), `enemy ${k} has a known faction`);
+}
+
+// The shipped roster is empty on purpose (hand entry and Foundry fill the board).
+// The behaviour tests below run on this test roster instead.  combat.js holds the same object, so fill it in place.
+{
+  const st = (hp, armor, evasion, edef, speed, sensors, save, heatcap) => ({ hp, armor, structure: 1, stress: 1, evasion, edef, speed, sensors, save, heatcap });
+  RO.party = [
+    { id: 'hammer', foundry: ['KIDD', 'HAMMER'], callsign: 'HAMMER', frame: 'KIDD // KIDD', hp: 7, heatcap: 5, structure: 4, stress: 4 },
+    { id: 'mako', foundry: ['BRUISER', 'MAKO'], ai: 'TESSA', callsign: 'MAKO', frame: 'BRUISER // GOBLIN', hp: 7, heatcap: 4, structure: 4, stress: 4 },
+    { id: 'reef', foundry: ['REEF'], callsign: 'REEF', frame: 'REEF // EVEREST', hp: 10, heatcap: 6, structure: 4, stress: 4 }
+  ];
+  RO.enemies = {
+    assault: { cls: 'ASSAULT', template: 'PIRATE', tier: 2, size: 1, faction: 'pirate', stats: st(18, 1, 10, 9, 4, 8, 12, 8), skills: [2, 2, 2, 2], weapons: ['Heavy Assault Rifle'], systems: ['Deadly'] },
+    mirage: { cls: 'MIRAGE', template: 'PIRATE', tier: 2, size: 0.5, faction: 'pirate', stats: st(12, 0, 12, 15, 6, 15, 14, 6), skills: [-2, 2, 3, 2], weapons: [], systems: ['Dataveil'] },
+    seeder1: { cls: 'SEEDER', foundry: ['SEEDER T1', 'SEEDER TYPE 1'], template: 'PIRATE', tier: 2, size: 1, faction: 'pirate', stats: st(14, 2, 8, 10, 4, 15, 15, 10), skills: [1, 0, 3, 0], weapons: ['Grav Grenade Launcher'], systems: ['Lay Mines'] },
+    seeder2: { cls: 'SEEDER', foundry: ['SEEDER T2', 'SEEDER TYPE 2'], template: 'PIRATE', tier: 2, size: 1, faction: 'pirate', stats: st(14, 2, 8, 10, 4, 15, 15, 10), skills: [1, 0, 3, 0], weapons: ['Grav Grenade Launcher'], systems: ['Tripwires'] },
+    scourer: { cls: 'SCOURER', template: 'MERC', tier: 2, size: 1, faction: 'merc', stats: st(13, 2, 9, 8, 4, 10, 12, 8), skills: [2, 1, 0, 2], weapons: ['Thermal Lance'], systems: ['Melt'] }
+  };
+  RO.encounters = [
+    { id: 'fight1', name: 'TEST FIGHT ONE', clocks: ['locks', 'mines'], enemies: [
+      { ref: 'seeder1', label: 'P1', destroyed: true }, { ref: 'seeder2', label: 'P2', cond: ['INVISIBLE'] },
+      { ref: 'mirage', label: 'P3' }, { ref: 'assault', label: 'P4' }] },
+    { id: 'fight2', name: 'TEST FIGHT TWO', clocks: ['locks', 'clock1'], enemies: [{ ref: 'scourer', label: 'P1' }, { ref: 'assault', label: 'P2' }] }
+  ];
 }
 for (const enc of RO.encounters || []) {
   for (const e of enc.enemies) check(!!RO.enemies[e.ref], `encounter ${enc.id}: enemy ${e.ref} exists`);
@@ -171,7 +194,7 @@ try {
   const B = OMS.BARKS || {};
   const TRIG = ['contact', 'newContact', 'hit', 'taunt', 'bigHit', 'lowHp', 'structure', 'heat', 'stress', 'meltdown', 'burn', 'cond', 'kill', 'allyDown', 'turn', 'round'];
   const FILL = ['me', 'them', 'frame', 'count', 'one', 'cond', 'wo'];
-  for (const v of ['pirate', 'merc', 'horror', 'tac', 'ai', 'd33z', 'remnant']) check(!!B[v], `barks: voice ${v} exists`);
+  for (const v of ['pirate', 'merc', 'horror', 'tac', 'ai', 'glitch']) check(!!B[v], `barks: voice ${v} exists`);
   let nLines = 0;
   for (const [v, banks] of Object.entries(B)) for (const [t, list] of Object.entries(banks)) {
     check(TRIG.includes(t), `barks: ${v}.${t} is a known trigger`);
@@ -184,7 +207,7 @@ try {
   }
   check(nLines > 300, `barks: plenty of lines (${nLines})`);
   check(!/—/.test(read('js/barks.js')), 'no em dashes in js/barks.js');
-  for (const k of ['PIRATE', 'KRAVEN', 'HORROR', 'TAC', 'AI', 'D33ZNU75', 'REMNANT']) check(!!(C.speakers || {})[k], `auto chatter speaker ${k} exists`);
+  for (const k of ['PIRATE', 'MERC', 'HORROR', 'TAC', 'AI', 'GLITCH']) check(!!(C.speakers || {})[k], `auto chatter speaker ${k} exists`);
   const AC = CFG.autoChatter || {};
   check(['ask', 'auto', 'off'].includes(AC.defaultMode), 'auto chatter default mode is ask, auto, or off');
   check(AC.cooldownSeconds >= 1 && AC.queueMax > 0, 'auto chatter cooldown and queue set');
@@ -194,71 +217,71 @@ try {
   vm.runInContext(read('js/chatter-auto.js'), ctx, { filename: 'js/chatter-auto.js' });
   const T = OMS.autoChatter._test;
   const st = { foundry: { on: true }, chatter: { mode: 'auto' }, ai: {}, combat: { units: [
-    { uid: 'g', side: 'party', ref: 'goat', label: 'THE GOAT', fkey: 'a:deez' },
-    { uid: 'p', side: 'enemy', ref: 'scourer', label: 'P1', fkey: 't:sc' }] } };
+    { uid: 'g', side: 'party', ref: 'mako', label: 'MAKO', fkey: 'a:bru' },
+    { uid: 'p', side: 'enemy', ref: 'assault', label: 'P1', fkey: 't:sc' }] } };
   const sent = [];
   T.use({ state: () => st, commit: () => {}, pushLine: (who, text, amb, as) => sent.push({ who, text, as }) });
   const hp = (v, m) => ({ value: v, max: m });
   const unitC = (o) => Object.assign({ type: 'npc', hp: hp(13, 13), heat: hp(0, 8), structure: hp(1, 1), stress: hp(1, 1), statuses: [], active: false, defeated: false, inTracker: true, ai: '', folder: '' }, o);
-  const goat = () => unitC({ key: 'a:deez', name: 'Deez', actor: 'Deez', type: 'mech', side: 'party', frame: 'Goblin', hp: hp(7, 7), structure: hp(4, 4), stress: hp(4, 4), ai: 'COMP/CON-Class Assistant Unit' });
+  const mako = () => unitC({ key: 'a:bru', name: 'Bruiser', actor: 'Bruiser', type: 'mech', side: 'party', frame: 'Goblin', hp: hp(7, 7), structure: hp(4, 4), stress: hp(4, 4), ai: 'COMP/CON-Class Assistant Unit' });
   const sc = () => unitC({ key: 't:sc', name: 'P1', actor: 'Scourer', side: 'hostile', folder: 'Pirates' });
   const seeder = () => unitC({ key: 't:sd', name: 'Seeder T2', actor: 'Seeder', side: 'hostile', folder: 'Pirates', statuses: ['invisible'] });
   const snapOf = (cs, o) => Object.assign({ v: 3, scene: 's1', inCombat: true, round: 1, combatants: cs }, o || {});
   const ix = (cs, o) => T.index(snapOf(cs, o));
   // A hit on the Scourer, with nobody active: the Scourer itself complains as a pirate.
-  let a = [goat(), sc(), seeder()], b = [goat(), sc(), seeder()];
+  let a = [mako(), sc(), seeder()], b = [mako(), sc(), seeder()];
   b[1].hp = hp(9, 13);
   let ev = T.detect(ix(a), ix(b));
   check(ev.length === 1 && ev[0].t === 'bigHit', 'auto chatter: 4 of 13 HP is a big hit');
   let sp = T.speak(ev[0], ix(b));
-  check(sp && (sp.who === 'PIRATE' && sp.as === 'P1 ☠' || sp.who === 'REMNANT'), 'auto chatter: a pirate speaks under its board name');
-  // Burn on The Goat: The Goat's COMP/CON (SON GOKU, from the roster) speaks.
-  b = [goat(), sc(), seeder()]; b[0].statuses = ['burn'];
+  check(sp && (sp.who === 'PIRATE' && sp.as === 'P1 ☠' || sp.who === 'GLITCH'), 'auto chatter: a pirate speaks under its board name');
+  // Burn on Mako: Mako's COMP/CON (TESSA, from the roster) speaks.
+  b = [mako(), sc(), seeder()]; b[0].statuses = ['burn'];
   ev = T.detect(ix(a), ix(b));
   check(ev.length === 1, 'auto chatter: the Burn icon makes one event');
-  b = [goat(), sc(), seeder()]; b[0].burn = 2;
+  b = [mako(), sc(), seeder()]; b[0].burn = 2;
   ev = T.detect(ix(a), ix(b));
   check(ev.length === 1 && ev[0].t === 'burn', 'auto chatter: the Burn number going up is a burn event');
   sp = T.speak(ev[0], ix(b));
-  check(ev[0].t === 'burn' && sp.who === 'AI' && sp.as === 'SON GOKU', 'auto chatter: The Goat\'s AI speaks as SON GOKU');
-  st.ai['a:deez'] = { mode: 'off' };
+  check(ev[0].t === 'burn' && sp.who === 'AI' && sp.as === 'TESSA', 'auto chatter: Mako\'s AI speaks as TESSA');
+  st.ai['a:bru'] = { mode: 'off' };
   sp = T.speak(ev[0], ix(b));
   check(sp.who === 'TAC', 'auto chatter: NO AI falls back to TACNET');
   st.ai = {};
   // The invisible Seeder never speaks, is never spoken about, and is left out of counts.
-  b = [goat(), sc(), seeder()]; b[2].hp = hp(1, 14); b[2].statuses = ['invisible', 'burn'];
+  b = [mako(), sc(), seeder()]; b[2].hp = hp(1, 14); b[2].statuses = ['invisible', 'burn'];
   check(T.detect(ix(a), ix(b)).length === 0, 'auto chatter: an invisible unit makes no events');
-  b = [goat(), sc(), seeder()]; b[1].statuses = ['cover_hard', 'resistance_heat', 'jammed'];
+  b = [mako(), sc(), seeder()]; b[1].statuses = ['cover_hard', 'resistance_heat', 'jammed'];
   ev = T.detect(ix(a), ix(b));
   check(ev.length === 1 && ev[0].cond === 'JAMMED', 'auto chatter: JAMMED gets a line, cover and resists stay quiet');
   let ok = true;
   for (let i = 0; i < 40; i++) {
-    const s2 = T.speak({ t: 'contact', key: '', prio: 7 }, ix([goat(), sc(), seeder()]));
+    const s2 = T.speak({ t: 'contact', key: '', prio: 7 }, ix([mako(), sc(), seeder()]));
     if (s2 && s2.vars.count !== 1) ok = false;
     if (s2 && /SEEDER/.test(s2.text)) ok = false;
   }
   check(ok, 'auto chatter: first contact counts only visible units');
-  // Destroyed with the Goat active: a kill line, or a pirate friend, or REMNANT.
-  b = [goat(), sc(), seeder()]; b[1].defeated = true; b[0].active = true; a[0].active = true;
+  // Destroyed with Mako active: a kill line, or a pirate friend, or <GLITCH>.
+  b = [mako(), sc(), seeder()]; b[1].defeated = true; b[0].active = true; a[0].active = true;
   ev = T.detect(ix(a), ix(b));
   check(ev.some((e) => e.t === 'destroyed'), 'auto chatter: a defeated unit is destroyed');
   // feed(): AUTO sends one line, the cooldown holds the next.
   T.use({ state: () => st, commit: () => {}, pushLine: (who, text, amb, as) => sent.push({ who, text, as }) });
   sent.length = 0;
-  T.feed(snapOf([goat(), sc()]));
-  const s3 = [goat(), sc()]; s3[0].hp = hp(1, 7);
+  T.feed(snapOf([mako(), sc()]));
+  const s3 = [mako(), sc()]; s3[0].hp = hp(1, 7);
   T.feed(snapOf(s3));
-  const s4 = [goat(), sc()]; s4[0].hp = hp(1, 7); s4[1].hp = hp(1, 13);
+  const s4 = [mako(), sc()]; s4[0].hp = hp(1, 7); s4[1].hp = hp(1, 13);
   T.feed(snapOf(s4));
   check(sent.length === 1, `auto chatter: AUTO sends one line, then waits out the cooldown (${sent.length})`);
   check(sent.every((x) => !/\{\w+\}/.test(x.text)), 'auto chatter: every fill-in is filled');
   st.chatter.mode = 'off'; sent.length = 0;
   T.use({ state: () => st, commit: () => {}, pushLine: (who, text) => sent.push(text) });
-  T.feed(snapOf([goat(), sc()])); T.feed(snapOf(s4));
+  T.feed(snapOf([mako(), sc()])); T.feed(snapOf(s4));
   check(sent.length === 0 && T.queue().length === 0, 'auto chatter: OFF says nothing');
   st.chatter.mode = 'ask';
   T.use({ state: () => st, commit: () => {}, pushLine: (who, text) => sent.push(text) });
-  T.feed(snapOf([goat(), sc()])); T.feed(snapOf(s4, { round: 1 }));
+  T.feed(snapOf([mako(), sc()])); T.feed(snapOf(s4, { round: 1 }));
   check(sent.length === 0 && T.queue().length === 1, 'auto chatter: ASK queues the line instead of sending it');
   T.feed(snapOf(s4, { scene: 's2' }));
   check(T.queue().length === 1, 'auto chatter: a scene change makes no lines');
@@ -289,21 +312,21 @@ try {
 try {
   vm.runInContext(read('js/foundry-feed.js'), ctx, { filename: 'js/foundry-feed.js' });
   const st = { round: 1, foundry: { on: true }, combat: OMS.combat.defaultCombat() };
-  OMS.combat.loadEncounter(st.combat, 'safe01');
+  OMS.combat.loadEncounter(st.combat, 'fight1');
   const hp = (v, m) => ({ value: v, max: m });
   const snap = { v: 1, inCombat: true, round: 3, combatants: [
-    { key: 'a:deez', name: 'Deez', actor: 'Deez', type: 'mech', side: 'friendly', hp: hp(5, 9), heat: hp(2, 6), structure: hp(4, 4), stress: hp(4, 4), act: { value: 0, max: 1 }, active: false, defeated: false, statuses: ['lockon', 'slow', 'npc_tier_2'] },
+    { key: 'a:bru', name: 'Bruiser', actor: 'Bruiser', type: 'mech', side: 'friendly', hp: hp(5, 9), heat: hp(2, 6), structure: hp(4, 4), stress: hp(4, 4), act: { value: 0, max: 1 }, active: false, defeated: false, statuses: ['lockon', 'slow', 'npc_tier_2'] },
     { key: 't:p2', name: 'Seeder T2', actor: 'Seeder T2', type: 'npc', side: 'hostile', hp: hp(9, 14), heat: hp(0, 10), structure: hp(1, 1), stress: hp(1, 1), act: { value: 1, max: 1 }, active: true, defeated: false, statuses: ['invisible'] },
     { key: 't:p4', name: 'Assault', actor: 'Assault', type: 'npc', side: 'hostile', hp: hp(18, 18), heat: hp(0, 8), structure: hp(1, 1), stress: hp(1, 1), act: { value: 1, max: 1 }, active: false, defeated: false, statuses: [] }
   ] };
   check(OMS.foundry.apply(st, snap) === true, 'feed: a snapshot changes the board');
   const U = (id) => st.combat.units.find((u) => u.uid === id || u.label === id);
-  const goat = U('goat');
-  check(goat.fkey === 'a:deez' && goat.hp === 5 && OMS.combat.maxes(goat).hp === 9, 'feed: THE GOAT links to Deez and takes HP and max');
-  check(goat.acted === true && goat.fcond.join() === 'LOCK ON,SLOWED', 'feed: ACTED and conditions come over, unknown statuses dropped');
+  const mako = U('mako');
+  check(mako.fkey === 'a:bru' && mako.hp === 5 && OMS.combat.maxes(mako).hp === 9, 'feed: MAKO links to Bruiser and takes HP and max');
+  check(mako.acted === true && mako.fcond.join() === 'LOCK ON,SLOWED', 'feed: ACTED and conditions come over, unknown statuses dropped');
   check(U('P2').fkey === 't:p2' && U('P2').active && !U('P2').hidden, 'feed: Seeder T2 links to P2 and is the active turn');
   check(U('P4').fkey === 't:p4', 'feed: Assault links by class');
-  check(!('fkey' in U('alpha')), 'feed: a card with no match stays on AUTO');
+  check(!('fkey' in U('hammer')), 'feed: a card with no match stays on AUTO');
   check(st.round === 3, 'feed: round follows Foundry');
   check(OMS.foundry.apply(st, snap) === false, 'feed: the same snapshot again changes nothing');
   snap.combatants = snap.combatants.filter((c) => c.key !== 't:p4');
@@ -315,20 +338,20 @@ try {
   check(U('P2').hp !== 1, 'feed: a card set to NONE is never touched');
   st.foundry.on = false;
   snap.combatants[0].hp = hp(1, 9);
-  check(OMS.foundry.apply(st, snap) === false && goat.hp === 5, 'feed: OFF means hand-driven');
+  check(OMS.foundry.apply(st, snap) === false && mako.hp === 5, 'feed: OFF means hand-driven');
   // CONNECT TO FOUNDRY rebuilds the board from the scene.
   const blk = { cls: 'Berserker', template: 'Pirate', tier: 2, stats: { hp: 20, armor: 1, structure: 1, stress: 1, evasion: 8, edef: 8, speed: 5, sensors: 5, save: 10, heatcap: 6 }, skills: [2, 1, 0, 0], weapons: ['Axe'], systems: [] };
   const scene = { v: 2, inCombat: false, round: 0, combatants: [
-    { key: 'a:deez', name: 'Deez', actor: 'Deez', type: 'mech', side: 'party', frame: 'Goblin', hp: hp(7, 9), heat: hp(0, 6), structure: hp(4, 4), stress: hp(4, 4), inTracker: false, statuses: [] },
-    { key: 'a:xr', name: 'Xravo', actor: 'Xravo', type: 'mech', side: 'party', frame: 'Nelson', hp: hp(8, 8), heat: hp(0, 6), structure: hp(4, 4), stress: hp(4, 4), inTracker: false, statuses: [] },
+    { key: 'a:bru', name: 'Bruiser', actor: 'Bruiser', type: 'mech', side: 'party', frame: 'Goblin', hp: hp(7, 9), heat: hp(0, 6), structure: hp(4, 4), stress: hp(4, 4), inTracker: false, statuses: [] },
+    { key: 'a:xr', name: 'Nomad', actor: 'Nomad', type: 'mech', side: 'party', frame: 'Nelson', hp: hp(8, 8), heat: hp(0, 6), structure: hp(4, 4), stress: hp(4, 4), inTracker: false, statuses: [] },
     { key: 't:s2', name: 'Seeder T2', actor: 'Seeder T2', type: 'npc', side: 'hostile', hp: hp(14, 14), heat: hp(0, 10), structure: hp(1, 1), stress: hp(1, 1), inTracker: false, statuses: [], data: blk },
     { key: 't:bz', name: 'Berserker', actor: 'Berserker', type: 'npc', side: 'hostile', hp: hp(20, 20), heat: hp(0, 6), structure: hp(1, 1), stress: hp(1, 1), inTracker: false, statuses: [], data: blk }
   ] };
   const st2 = { round: 4, foundry: { on: false }, combat: OMS.combat.defaultCombat() };
   check(OMS.foundry.connect(st2, scene) === 4 && st2.combat.units.every((u) => u.fkey), 'connect: one linked card per mech and NPC on the scene');
   const [c1, c2, c3, c4] = st2.combat.units;
-  check(c1.ref === 'goat' && c1.label === 'THE GOAT' && c1.frame === 'DEEZ // GOBLIN', 'connect: Deez becomes THE GOAT with its frame');
-  check(c2.ref === '' && c2.label === 'XRAVO' && OMS.combat.maxes(c2).hp === 8, 'connect: an unknown party mech still gets a card');
+  check(c1.ref === 'mako' && c1.label === 'MAKO' && c1.frame === 'BRUISER // GOBLIN', 'connect: Bruiser becomes MAKO with its frame');
+  check(c2.ref === '' && c2.label === 'NOMAD' && OMS.combat.maxes(c2).hp === 8, 'connect: an unknown party mech still gets a card');
   check(c3.ref === 'seeder2' && !c3.data, 'connect: Seeder T2 uses the roster stat block');
   check(c4.ref === '' && OMS.combat.enemyData(c4).cls === 'BERSERKER' && OMS.combat.enemyData(c4).faction === 'pirate', 'connect: an unknown NPC uses the stat block Foundry sent');
   for (const f of C.enemyFields) OMS.combat.value(c4, f);

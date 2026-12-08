@@ -10,7 +10,7 @@ OMNISHARK's pages talk to each other inside one browser, and a browser only lets
 
 ## What the TV gets, and what it never gets
 
-- **Never sent:** a combatant that is hidden in the combat tracker, or whose token is hidden (the eye toggle).  Its name and numbers never leave Foundry.  The mines on SAFE-01 are safe.
+- **Never sent:** a combatant that is hidden in the combat tracker, or whose token is hidden (the eye toggle).  Its name and numbers never leave Foundry.  Hidden mines and ambushers stay secret.
 - **Sent:** every other mech and NPC token on the scene you are looking at in Foundry, in combat or not.  Pilots and deployables are left out, and so is any actor in the **Props** actor folder (or a folder inside it).  Enemy numbers go to the control page, and the TV still shows only what the reveal level allows (CONTACT, LOCKED, SCANNED).  A scan snapshot stays a snapshot until you press LIVE or RE-STAMP.
 - If you hide a linked enemy's token in the middle of a fight, its card leaves the TV.  Unhide it and the card comes back.
 
@@ -70,14 +70,14 @@ The control page saves its session separately for each address.  The GitHub Page
 
 ## Test it (dry run checklist)
 
-1. Open the SAFE-01 scene in Foundry.  Leave the mines hidden.
+1. Open a fight scene in Foundry.  Hide one token with the eye toggle.
 2. On the control page press **CONNECT TO FOUNDRY**.  It warns: **This will reset all players and enemies to match Foundry.  Continue?**  Press OK.
-3. Under the buttons, one chip appears per card: green for the party, red for enemies, each showing **CARD = Foundry token**.  Foundry pops up how many cards follow the scene.  The hidden mines must not be there.
+3. Under the buttons, one chip appears per card: green for the party, red for enemies, each showing **CARD = Foundry token**.  Foundry pops up how many cards follow the scene.  The hidden token must not be there.
 4. Press the COMBAT screen button.  The TV header says TACTICAL // LIVE FEED.
-5. Change The Goat's HP on Deez's sheet in Foundry.  The TV follows within a few seconds.
+5. Change a player mech's HP on its sheet in Foundry.  The TV follows within a few seconds.
 6. Add the tokens to the combat tracker and press **Begin Combat**.  Activate a mech.  Its card lights up white and says ACTIVE.  When its activation is spent, it shows ACTED.  The round follows the tracker.
 7. Put a condition on a mech in Foundry (Lock On, Slowed, Shredded).  The chip shows on its card.
-8. Hide the Assault's token.  Its card leaves the TV.  Unhide it and it comes back.
+8. Hide an enemy's token.  Its card leaves the TV.  Unhide it and it comes back.
 9. Close the Foundry tab.  Within ten seconds the control page says FOUNDRY: LOST, and the TV keeps the last numbers.  Everything still works by hand.
 
 ## How the cards link
@@ -86,23 +86,25 @@ Each card on the control page has a FOUNDRY picker:
 
 CONNECT TO FOUNDRY links every card for you.  The picker is for fixing one card by hand, or for an encounter loaded with the LOAD buttons.
 
-- **AUTO** (the start): the card links itself to the first good match by name the next time Foundry talks.  Party cards look for their mech's name (Drake, Deez, Orange, Blue) and enemy cards look for their class (Assault, Mirage, Seeder T1 or T2).  The names live in `js/roster.js` under `foundry`.
+- **AUTO** (the start): the card links itself to the first good match by name the next time Foundry talks.  Party cards look for their mech's name and enemy cards look for their class (Assault, Mirage, and so on).  The names live in `js/roster.js` under `foundry`.
 - **NONE (by hand):** Foundry never touches this card.
 - **A token's name:** the card follows that token.  Player mechs stay linked across scenes.
 
-A linked card takes from Foundry: HP, heat, structure, stress, their maximums (unless you set your own MAX), TEMP HP (overshield), ACTED, the active turn, DESTROYED (defeated in the tracker), the round, and conditions.  You still own reveal levels, LOCK ON, PANOPTICON, LIVE, intel, field overrides, and MITOSIS.  ## Writing back to Foundry
+A linked card takes from Foundry: HP, heat, structure, stress, their maximums (unless you set your own MAX), TEMP HP (overshield), ACTED, the active turn, DESTROYED (defeated in the tracker), the round, and conditions.  You still own reveal levels, LOCK ON, PANOPTICON, LIVE, intel, and field overrides.
+
+## Writing back to Foundry
 
 The **WRITE TO FOUNDRY** button sits next to FOUNDRY FEED (ON by default).  While it's ON, these changes on a linked unit are made in Foundry too: HP, heat, structure, and stress (the +/- buttons), TEMP HP (the sheet's overshield, v0.29.0), conditions (including LOCK ON), and ACTED (sets the combatant's activations to 0, or back to full).  The grid shows the change at once, and Foundry's next snapshot agrees.  Foundry shows its usual floating numbers on the token.
 
-OMNISHARK-only things never go to Foundry: reveal level, PANOPTICON, LIVE, RE-STAMP, intel, rename (callsign and mech), AI name, MAX, ARMOR, elevation (EL), the P light, field overrides, MITOSIS, DESTROYED, and HIDE FROM TV.  Deployables added with ADD TO PARTY live only in OMNISHARK too.
+OMNISHARK-only things never go to Foundry: reveal level, PANOPTICON, LIVE, RE-STAMP, intel, rename (callsign and mech), AI name, MAX, ARMOR, elevation (EL), the P light, field overrides, the <BLANK> toggle, DESTROYED, and HIDE FROM TV.  Deployables added with ADD TO PARTY live only in OMNISHARK too.
 
 Turn it OFF and Foundry is the only source again: a number you change on the control page is put back by Foundry within a few seconds.  To run one card by hand, set its picker to NONE.
 
 The bridge only changes a token it would send anyway: on the scene you have open, visible, and outside the Props folder.  Numbers stay between 0 and their max.
 
-**Test it:** select The Goat in the grid, press HP - twice.  Deez's sheet in Foundry drops by 2 and the token shows -2 HP.  Press JAMMED: the Jammed icon appears on the token.  Remove it in Foundry: the chip goes away on the control page.  Turn WRITE TO FOUNDRY off and press HP -: Foundry puts it back within a few seconds.
+**Test it:** select a player mech in the grid, press HP - twice.  Its sheet in Foundry drops by 2 and the token shows -2 HP.  Press JAMMED: the Jammed icon appears on the token.  Remove it in Foundry: the chip goes away on the control page.  Turn WRITE TO FOUNDRY off and press HP -: Foundry puts it back within a few seconds.
 
-CONNECT TO FOUNDRY gives party mechs their callsign when the name matches (Deez becomes THE GOAT).  A mech or NPC the roster doesn't know still gets a card, named after its token, with the numbers and stat block Foundry sends.
+CONNECT TO FOUNDRY gives party mechs their callsign when the name matches a roster entry in `js/roster.js`.  A mech or NPC the roster doesn't know still gets a card, named after its token, with the numbers and stat block Foundry sends.
 
 ## Auto chatter
 
@@ -112,11 +114,11 @@ The bridge also lets OMNISHARK react to what happens in Foundry.  The switch is 
 - **AUTO**: lines go straight to the TV, at most one every 10 seconds.
 - **OFF**: nothing.
 
-Who talks depends on the Foundry actor folder: Pirates, Hell's Kraven, Hitchhikers.  Party mechs get TACNET callouts, or their AI's voice when they have one.  Deployables and Props never talk.  A unit with the Invisible or Hidden status never talks and is never mentioned.
+Who talks depends on the Foundry actor folder: a folder name with Pirate gets the pirate voice, Merc gets the mercenary voice, and Horror or Creature gets the creature sounds.  Any other enemy uses the pirate voice.  Party mechs get TACNET callouts, or their AI's voice when they have one.  Deployables and Props never talk.  A unit with the Invisible or Hidden status never talks and is never mentioned.
 
 **Burn.**  A burn line fires when the Burn number on the mech or NPC sheet goes up (roll Burn damage and apply it from the chat card, or type a number in the sheet's Burn box), or when the Burn status icon is switched on.
 
-**AI names.**  Pick a unit in the grid.  The AI row in the action panel shows what Foundry found on the sheet.  AUTO trusts that; HAS AI and NO AI override it.  Type a name to have the AI's lines signed with it.  The Goat's COMP/CON is SON GOKU unless you type another.
+**AI names.**  Pick a unit in the grid.  The AI row in the action panel shows what Foundry found on the sheet.  AUTO trusts that; HAS AI and NO AI override it.  Type a name to have the AI's lines signed with it.  A roster Lancer can carry a default AI name in `js/roster.js`.
 
 ## Switching it off
 

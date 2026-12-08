@@ -58,16 +58,15 @@
   function factionOf(c) {
     var path = norm(c.folder), u = unitFor(c.key), D = u && OMS.ROSTER.enemies[u.ref];
     if (/DEPLOYABLE|PROPS/.test(path)) return null;
-    if (/D33Z/.test(norm(c.name + ' ' + c.actor))) return 'd33z';
-    if (/KRAVEN|MERC/.test(path)) return 'merc';
-    if (/HITCHHIK|HORROR/.test(path)) return 'horror';
+    if (/MERC/.test(path)) return 'merc';
+    if (/HORROR|CREATURE/.test(path)) return 'horror';
     if (/PIRATE/.test(path)) return 'pirate';
-    if (D && D.faction === 'kraven') return 'merc';
+    if (D && D.faction === 'merc') return 'merc';
     if (D && D.faction === 'pirate') return 'pirate';
     return c.side === 'hostile' ? 'pirate' : 'merc';
   }
 
-  var SPEAKER = { pirate: 'PIRATE', merc: 'KRAVEN', horror: 'HORROR', tac: 'TAC', ai: 'AI', d33z: 'D33ZNU75', remnant: 'REMNANT' };
+  var SPEAKER = { pirate: 'PIRATE', merc: 'MERC', horror: 'HORROR', tac: 'TAC', ai: 'AI', glitch: 'GLITCH' };
 
   // The voice a unit speaks with, or null for a unit that stays quiet.
   function voiceOf(c) {
@@ -78,7 +77,7 @@
     if (!f) return null;
     if (ai && f !== 'horror' && chance(CFG.aiShare)) return { v: 'ai', as: ai.name, me: ai.name };
     if (f === 'pirate') return { v: f, as: me + ' ☠', me: me };
-    if (f === 'merc') return { v: f, as: 'HK // ' + me, me: me };
+    if (f === 'merc') return { v: f, as: 'MERC // ' + me, me: me };
     if (f === 'horror') return { v: f, as: me, me: me };
     return { v: f, as: null, me: me };
   }
@@ -87,7 +86,6 @@
   function bank(v, t) {
     var B = OMS.BARKS[v] || {};
     if (B[t] && B[t].length) return { key: v + '.' + t, list: B[t] };
-    if (v === 'd33z') return bank('pirate', t);   // D33Z borrows pirate lines he has none of
     return null;
   }
   function lineFrom(b) {
@@ -183,7 +181,7 @@
       if (isParty(subj)) return null;   // the players speak on their own turns
       who = voiceOf(subj);
     } else if (e.t === 'destroyed') {
-      if (chance(CFG.remnantChance)) { who = { v: 'remnant', as: null }; trig = 'kill'; }
+      if (chance(CFG.glitchChance)) { who = { v: 'glitch', as: null }; trig = 'kill'; }
       else if (attacker && foes(attacker, subj) && voiceOf(attacker) && chance(CFG.killChance)) { who = voiceOf(attacker); trig = 'kill'; }
       else {
         var friends = visible(n, function (c) { return c.key !== subj.key && sideOf(c) === sideOf(subj); });
@@ -192,8 +190,8 @@
         trig = 'allyDown';
       }
     } else {
-      // Something happened to subj.  Sometimes the attacker gloats instead, sometimes REMNANT files it.
-      if (/^(bigHit|structure|meltdown)$/.test(e.t) && chance(CFG.remnantChance)) who = { v: 'remnant', as: null };
+      // Something happened to subj.  Sometimes the attacker gloats instead, sometimes <GLITCH> cuts in.
+      if (/^(bigHit|structure|meltdown)$/.test(e.t) && chance(CFG.glitchChance)) who = { v: 'glitch', as: null };
       else if (/^(hit|bigHit|structure)$/.test(e.t) && attacker && foes(attacker, subj) && chance(CFG.tauntChance)) {
         var a = voiceOf(attacker);
         if (a && bank(a.v, 'taunt')) { who = a; trig = 'taunt'; }
@@ -281,20 +279,19 @@
   }
   function cardVoice(u) {
     if (u.side === 'party') return cardAi(u) ? 'ai' : 'tac';
-    if (/D33Z/.test(norm(u.label))) return 'd33z';
     var f = OMS.combat.enemyData(u).faction;
-    return f === 'kraven' ? 'merc' : f === 'horror' ? 'horror' : 'pirate';
+    return f === 'merc' ? 'merc' : f === 'horror' ? 'horror' : 'pirate';
   }
   // Who speaks, in what voice, with what name tag.
   function manualWho(whoId, voice) {
     if (whoId === '*tac') return { v: 'tac', as: null, me: 'TACNET' };
-    if (whoId === '*remnant') return { v: 'remnant', as: null, me: '' };
+    if (whoId === '*glitch') return { v: 'glitch', as: null, me: '' };
     var u = cardBy(whoId);
     if (!u) return null;
     var v = voice || cardVoice(u), me = u.label;
     if (v === 'ai') { var ai = cardAi(u) || (u.label + ' // COMP/CON'); return { v: 'ai', as: ai, me: ai }; }
     if (v === 'pirate') return { v: v, as: me + ' ☠', me: me };
-    if (v === 'merc') return { v: v, as: 'HK // ' + me, me: me };
+    if (v === 'merc') return { v: v, as: 'MERC // ' + me, me: me };
     if (v === 'horror') return { v: v, as: me, me: me };
     if (v === 'tac') return { v: v, as: null, me: 'TACNET' };
     return { v: v, as: null, me: me };
@@ -329,7 +326,7 @@
       opt(who, u.uid, tag);
     });
     opt(who, '*tac', 'TACNET');
-    opt(who, '*remnant', 'REMNANT');
+    opt(who, '*glitch', '<GLITCH>');
     opt(about, '', 'ABOUT: NOBODY');
     list.forEach(function (u) { opt(about, u.uid, 'ABOUT: ' + u.label); });
     if (w && [].some.call(who.options, function (o) { return o.value === w; })) who.value = w;

@@ -1,13 +1,14 @@
 # Handoff
 
-*Updated 8 December 2026, v0.1.0.*
+*Updated 8 December 2026, v0.2.0.*
 
 ## Where things stand
 
 - v0.1.0 is a clean snapshot of OMNISCREEN v0.34.0 with no history.  The engine is unchanged: control page, TV, Combat HUD, NPC chatter, takeovers, HOLD and wipes, planetary scans, mission map engine, Foundry bridge.
 - Gone for good: Adventure idler, BOOTY OR BUST!, galaxy map, REMNANT scan atlas and maps, R.O.C.K. art, REM and RHANT icons, Blinkspace pulse.
 - The shark logo (cut from Jarrett's poster, `assets/shark-logo.png`) stands in R.O.C.K.'s image slots.  It is soft when blown up.  A clean PNG with transparency, or an SVG, from Jarrett would fix that.
-- Campaign text from REMNANT is still in `js/content.js`, `js/roster.js`, `js/barks.js`, `js/chatter-auto.js`, `js/config.js` (session block), and the CSS faction colours.  That is step 2.
+- v0.2.0 scrubbed the old campaign's text.  `<BLANK>` marks words to write, `<GLITCH>` marks the old NHP voice.  The roster ships empty apart from one blank enemy.
+- R.O.C.K. is still named on the HOLD and HARD CUT tooltips, the Blackout DRIFTS AWAY box, and in code comments.  That is step 3.
 
 ## How to run it
 

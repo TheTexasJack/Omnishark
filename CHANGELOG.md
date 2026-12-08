@@ -2,6 +2,19 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.2.0 (2026-12-08)
+
+Text scrub: the old campaign's words are gone.  `<BLANK>` marks text to write for the new campaign, and `<GLITCH>` marks the old NHP's chatter voice.
+
+- Idle: campaign, ship, the objective tracker (three steps), and the status strip now read `<BLANK>`.  The mechanics stay, ready for new words.
+- Briefs: one `<BLANK>` brief.  A brief editor comes in step 5.
+- Roster: no party, no encounters, and one blank enemy (`<BLANK> // <BLANK>`) for ADD ENEMY.  NEW LANCER (BLANK) and CONNECT TO FOUNDRY fill the board.
+- Chatter: the old faction speakers and the L33T pirate are gone.  Voices are now PIRATE, MERC, CREATURE, TACNET, AI, and `<GLITCH>`.  The old bark banks are one `<GLITCH>` bank.
+- Takeovers: the old presets are replaced with blank ones.  The intrusion takeover is now `<GLITCH> INTRUSION`.
+- Clocks: the encounter clocks are now two generic `<BLANK>` clocks.
+- The smoke test runs its behaviour checks on its own test roster, since the shipped one is empty.
+- Still to do: R.O.C.K. wording on HOLD, the wipes, and the Blackout drift (step 3).
+
 ## v0.1.0 (2026-12-08)
 
 First snapshot, copied from OMNISCREEN v0.34.0 with no history.

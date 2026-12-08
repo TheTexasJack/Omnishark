@@ -359,7 +359,7 @@
     [['auto', 'AUTO'], ['on', 'HAS AI'], ['off', 'NO AI']].forEach(function (d) { var o = el('option', null, d[1]); o.value = d[0]; P.aiMode.appendChild(o); });
     P.aiName = el('input', 'ai-name');
     P.aiName.type = 'text';
-    P.aiName.placeholder = 'AI name, like SON GOKU';
+    P.aiName.placeholder = 'AI name, like TESSA';
     // The setting is kept on the card, so it can be set before the card is linked to Foundry.
     function aiSet(u) {
       var v = { mode: P.aiMode.value, name: P.aiName.value.trim().toUpperCase() };
@@ -522,7 +522,7 @@
     if (u.side === 'party') R.party.forEach(function (x) { if (x.id === u.ref) rp = x; });
     if (document.activeElement !== P.aiName) P.aiName.value = set.name || '';
     P.aiName.classList.toggle('on', !!set.name);
-    P.aiName.placeholder = rp && rp.ai ? rp.ai + ' (from the roster)' : 'AI name, like SON GOKU';
+    P.aiName.placeholder = rp && rp.ai ? rp.ai + ' (from the roster)' : 'AI name, like TESSA';
     var c = null;
     ((feed && feed.combatants) || []).forEach(function (x) { if (x.key === u.fkey) c = x; });
     var found = !on ? '' : !c || !('ai' in c) ? '  Foundry: not heard yet.' : c.ai ? '  Foundry found: ' + c.ai + '.' : '  Foundry found no AI.';
@@ -663,14 +663,14 @@
       $('cbPano').addEventListener('change', function () { S().combat.panoOnLock = $('cbPano').checked; api.commit(); });
 
       Object.keys(R.enemies).forEach(function (k) {
-        var o = el('option', null, R.enemies[k].cls + ' // ' + R.enemies[k].template + (k === 'mitosis' ? ' (MITOSIS)' : k === 'seeder1' ? ' (TYPE 1)' : k === 'seeder2' ? ' (TYPE 2)' : ''));
+        var o = el('option', null, R.enemies[k].cls + ' // ' + R.enemies[k].template);
         o.value = k;
         $('cbAddRef').appendChild(o);
       });
       $('cbAdd').addEventListener('click', function () {
         var cb = S().combat, n = cb.units.filter(function (u) { return u.side === 'enemy'; }).length + 1;
         var ref = $('cbAddRef').value;
-        K.addEnemy(cb, ref, ref === 'mitosis' ? 'MITOSIS' : 'P' + n);
+        K.addEnemy(cb, ref, 'P' + n);
         api.commit();
       });
 

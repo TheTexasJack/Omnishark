@@ -3,22 +3,21 @@
    Numbers (cooldowns, chances) live in js/config.js.  Player-facing words: no em dashes, two spaces after a period.
 
    Fill-ins, swapped when the line is sent:
-     {me}    the speaker's name on the board (P2, MITOSIS, SON GOKU)
+     {me}    the speaker's name on the board (P2, TESSA)
      {them}  the unit the line is about
      {frame} that unit's frame or class (GOBLIN, SCOURER)
      {count} how many units on the other side are visible
      {one}   one frame picked from the other side, for first contact
      {cond}  the condition just gained (JAMMED, LOCK ON)
-     {wo}    a REMNANT work order number
+     {wo}    a number picked from autoChatter.workOrderFrom, for <GLITCH> lines
 
    Voices:
      pirate  swagger, loot, cheap threats
-     merc    Hell's Kraven: clipped, professional, contract talk
-     horror  Hitchhikers: no words.  Growls, clicks, static.
+     merc    mercenaries: clipped, professional, contract talk
+     horror  creatures: no words.  Growls, clicks, static.
      tac     the party's battle net: tactical callouts only.  It never speaks for a player character.
      ai      a mech's COMP/CON or NHP, speaking to its own pilot or crew
-     d33z    D33ZNu75: L33T trash talk, brain rot, chain mail
-     remnant work orders.  Mixed tense, filed before the damage, thanks in advance.
+     glitch  <GLITCH>: a placeholder voice, to be written later.
 
    Triggers: contact (fight starts), newContact (a unit appears mid-fight), hit, taunt (the attacker,
    about the unit it hit), bigHit (a quarter of max HP or more in one go), lowHp (under a quarter),
@@ -165,7 +164,7 @@
         "{count} frames incoming.  Hold formation.",
         "Lancers on scope.  Weapons free on my mark.",
         "{count} contacts.  The {one} is priority.",
-        "Kraven, sound off.  We have company."
+        "All units, sound off.  We have company."
       ],
       hit: [
         "Hit.  Still operational.",
@@ -235,7 +234,7 @@
         "{them} is down.",
         "Lost {them}.  Tighten up.",
         "{them} is out of the fight.  Cover the gap.",
-        "Kraven down.  Make it count."
+        "Man down.  Make it count."
       ],
       turn: [
         "Moving.",
@@ -250,7 +249,7 @@
       ]
     },
 
-    // Hitchhikers never speak.  Every trigger is a sound.
+    // Creatures never speak.  Every trigger is a sound.
     horror: {
       contact: ["*click.  click.  click.*", "hhhhHHHHRRRRRRRR", "*wet static, getting closer*", "kkkkkk-tk-tk-tk", "[a long, low moan through the bulkheads]", "*something breathes in the vents*"],
       hit: ["SKREEEEE", "*hiss*", "grrrrrkk", "*a sound like tearing metal*", "hk.  hk.  hk.", "RRRAAGH"],
@@ -389,49 +388,12 @@
       ]
     },
 
-    // D33ZNu75.  The chain mail is one long line on purpose.
-    d33z: {
-      contact: [
-        "1 C U {count} N00BZ.  N1C3 {one}, D1D U M4K3 17 1N P41N7?",
-        "YOUR WHOLE SQUAD IS COOKED.  SKIBIDI L.",
-        "!!! WARNING !!! FORWARD THIS TO 10 PILOTS IN 30 SECONDS OR UR REACTOR EXPLODES!!!  MY UNCLE WORKS 4 UNION.  ~*~D33ZNu75~*~",
-        "R007 4CC355 GR4N73D.  CRY M0R3."
-      ],
-      hit: ["L4G!", "H4X!", "W0W.  R3P0R73D.", "THAT WAS A FLUKE AND U KNOW IT"],
-      taunt: [
-        "1 H4X3D UR M0M'S NHP.",
-        "UR M3CH R0CKS!  ...45 4 D00R570P.",
-        "BRO HAS NEGATIVE REACTOR RIZZ",
-        "IMAGINE GETTING OHIO DIFFED BY A SIZE 0.5",
-        "N1C3 F1R3W4LL, N00B."
-      ],
-      bigHit: ["UNINSTALL.  UNINSTALL.", "THAT'S NOT FAIR, U R USING CHEATS", "BRO LOST 10,000 AURA"],
-      lowHp: ["1'M F1N3.  1 M34N7 70 D0 7H47.", "THIS IS A TACTICAL LOW HP STRAT"],
-      kill: ["H4H4H4!  4LL UR R34C70R5 R B3L0NG 70 M3.", "GG EZ", "REMNANT IS NOT BEATING THE NPC ALLEGATIONS."],
-      allyDown: ["LOL U SUCK", "REMOVED FROM CLAN"],
-      burn: ["1'M 0N F1R3 BU7 1N 4 C00L W4Y"],
-      meltdown: ["BRB", "AFK"],
-      turn: ["W47CH 7H15", "H0LD MY 3N3RGY DR1NK"]
-    },
-
-    // REMNANT files the paperwork, sometimes before the damage happens.
-    remnant: {
-      bigHit: [
-        "WORK ORDER {wo} // REPAIR: DECK PLATING UNDER {them} // DAMAGE: WILL HAVE BEEN SEVERE // THANK YOU IN ADVANCE",
-        "WORK ORDER {wo} // REPAIR: BULKHEAD SCORCHING, THIS CORRIDOR // FILED BEFORE IT HAPPENED // THANK YOU"
-      ],
-      structure: [
-        "WORK ORDER {wo} // REPAIR: FRAME SECTION, {frame} // ASSIGNED TO WHOEVER BROKE IT // THANK YOU",
-        "WORK ORDER {wo} // INSPECT: LOAD-BEARING DAMAGE // PRIORITY: ROUTINE // THANK YOU"
-      ],
-      meltdown: [
-        "WORK ORDER {wo} // REPAIR: REACTOR SCORCH, LOCAL DECK // PRIORITY: URGENT // THANK YOU IN ADVANCE"
-      ],
-      kill: [
-        "WORK ORDER {wo} // REMOVE: WRECKAGE, {frame} // DO NOT LOOT // THANK YOU",
-        "WORK ORDER {wo} // CLEAN: DECK, WHERE {them} WAS // WILL BE CLEAN // THANK YOU",
-        "WORK ORDER {wo} // RECYCLE: {frame} HULL // HAS BEEN SORTED // THANK YOU"
-      ]
+    // <GLITCH>: placeholder lines on the same triggers the old voice used.
+    glitch: {
+      bigHit: ['<GLITCH>'],
+      structure: ['<GLITCH>'],
+      meltdown: ['<GLITCH>'],
+      kill: ['<GLITCH>']
     }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

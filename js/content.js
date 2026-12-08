@@ -53,7 +53,7 @@
     },
 
     // ---------- NPC chatter column ----------
-    chatterTitle: 'SHIPNET // OPEN CHANNELS',
+    chatterTitle: 'MIRRORSMOKE NET',
     chatterIsolated: 'CHANNEL ISOLATED // ',
     leet: { a: '4', e: '3', i: '1', o: '0', s: '5', t: '7' },   // the L33T box on the control page
     chatterScreens: ['idle', 'combat'],   // screens that show the column
@@ -73,6 +73,16 @@
       GLITCH: { tag: '<GLITCH>', icon: null, cls: 'glitch' },
       STATIC: { tag: '<GLITCH>', icon: null, cls: 'glitch', static: true },
       SYS: { tag: 'SYS', icon: null, cls: 'sys' },
+      // Mirrorsmoke company voices: the ship log and internal company chatter (The Glasshouse Protocol, late 5019u).
+      OPS: { tag: 'MIRRORSMOKE OPS', icon: null, cls: 'sys' },
+      VEY: { tag: 'S. VEY // HANDLER', icon: null, mark: 'H', cls: 'tac' },
+      VALE: { tag: 'A. VALE // MAKO & HOOK', icon: null, mark: '\u00A7', cls: 'ai' },
+      VASIK: { tag: 'K. VASIK // UNION', icon: null, mark: 'U', cls: 'merc' },
+      // The Landsharks (the Crimps) themselves.
+      KADE: { tag: 'CMDR. I. KADE', icon: null, mark: 'K', cls: 'crew' },
+      SIER: { tag: 'A. SIER', icon: null, mark: 'S', cls: 'crew' },
+      QUILL: { tag: 'M. QUILL', icon: null, mark: 'Q', cls: 'crew' },
+      ROOK: { tag: 'ROOK', icon: null, mark: 'R', cls: 'crew' },
       // Faction voices.  Names are <BLANK> until the campaign has its own factions.  Type field tags yourself, like "P1: Hey!"
       PIRATE: { tag: '<BLANK>', icon: null, mark: '!', cls: 'pirate' },
       MERC: { tag: '<BLANK>', icon: null, mark: 'M', cls: 'merc' },
@@ -85,6 +95,40 @@
     // Bark banks: one button per line on the NPC chatter card.
     // STATIC lines show the note only on the GM page.  The TV shows static.
     banks: [
+      { id: 'company', label: 'COMPANY NET', lines: [
+        ['VEY', 'Landsharks, Vey.  You have a job.  Try to enjoy it.'],
+        ['VEY', 'Good work out there.  Keep your heads.  They are company property.'],
+        ['VEY', 'Bring the mechs back in one piece.  Large pieces will do.'],
+        ['VEY', 'Contract terms just changed.  Mine, not yours.  Keep moving.'],
+        ['VEY', 'Extraction in five.  Be on it or be billed for the next one.'],
+        ['VALE', 'Property damage is billable.  Collateral damage is very billable.'],
+        ['VALE', 'Your contracts are binding.  I have read them.  You should too.'],
+        ['VALE', 'Mako & Hook advises you to stop talking.'],
+        ['VALE', 'Mirrorsmoke Legal is with you in spirit.  Mostly in spirit.'],
+        ['VASIK', 'Think of it as advanced placement.  The Academy never ran a sim this good.'],
+        ['VASIK', 'I trained you for this.  You just did not know it at the time.'],
+        ['VASIK', 'The Union is watching, Landsharks.  Proudly, for now.'],
+        ['OPS', 'ALL UNITS // CONTRACT COMPLETE // RETURN TO SHIP'],
+        ['OPS', 'ALERT // CONTRACT VOID // HOLD FOR HANDLER']
+      ] },
+      { id: 'landsharks', label: 'LANDSHARKS', lines: [
+        ['KADE', 'Crimps, form up.  The clock is running and it bills by the minute.'],
+        ['KADE', 'Same as always, Landsharks.  Get in, get paid, get out.'],
+        ['KADE', 'Nobody freelances on my contract.  Not today.'],
+        ['KADE', 'Kade to all units.  Good work.  Now walk it home.'],
+        ['SIER', 'Moving.'],
+        ['SIER', 'Target marked.  Go.'],
+        ['SIER', 'Done.  Next.'],
+        ['QUILL', 'I do not care whose flag it is.  I care where the shooting is.'],
+        ['QUILL', 'Spare me the speech, Vasik.  Point me at the work.'],
+        ['QUILL', 'Politics is for people nobody is shooting at.'],
+        ['ROOK', 'First run on the Dawnline Shore?  Head down, reactor cool.'],
+        ['ROOK', 'Crimps do not get medals.  We get invoices.'],
+        ['ROOK', 'Steady.  I have walked out of worse than this.'],
+        ['ROOK', 'Remember the Milkrun?  That was the easy part.'],
+        ['KADE', 'Casualties make room at the top.  Nobody gets promoted this week.'],
+        ['QUILL', 'Alamdari never sat in a cockpit.  Remember that when the bonus memo comes.']
+      ] },
       { id: 'glitch', label: '<GLITCH>', lines: [
         ['GLITCH', '<GLITCH>'],
         ['STATIC', '<GLITCH>']
@@ -136,16 +180,38 @@
 
     // Quiet ship-log trickle.  Plain status noise, nothing the players need to act on.
     ambient: [
-      ['SYS', 'DECK 4 // PRESSURE NOMINAL'],
-      ['SYS', 'HULL TEMP // STEADY'],
-      ['SYS', 'CREW BEACON SWEEP // 0 RESPONDING'],
-      ['SYS', 'LIFE SUPPORT // RECYCLER CYCLE COMPLETE'],
-      ['SYS', 'REACTOR LOOP B // WITHIN LIMITS'],
-      ['SYS', 'GRAV PLATING // DRIFT CORRECTED'],
-      ['SYS', 'SENSOR MAST // RECALIBRATING'],
-      ['SYS', 'PRINTER BAY // IDLE'],
-      ['SYS', 'COMMS ARRAY // CARRIER ONLY'],
-      ['GLITCH', '<GLITCH>']
+      ['OPS', 'CONTRACT BOARD // REFRESHED // 3 OPEN BIDS'],
+      ['OPS', 'PAYROLL // CYCLE 5019u.11 // HELD FOR LEGAL REVIEW'],
+      ['OPS', 'HANGAR 2 // REARM COMPLETE // INVOICE SENT TO PILOT'],
+      ['OPS', 'ROSTER // DETACHMENT 709 // LANDSHARKS // SERVICE TERM ACTIVE'],
+      ['OPS', 'PRINTER BAY // QUEUE HELD // AWAITING LICENSE CLEARANCE'],
+      ['OPS', 'QUARTERMASTER // AMMUNITION DRAWN // DEDUCTED FROM SHARE'],
+      ['OPS', 'MEDBAY // ALL PILOTS CLEARED FOR DUTY'],
+      ['OPS', 'COMMS // UNION DIPLOMATIC CHANNEL // 1 UNREAD'],
+      ['OPS', 'DISCIPLINE LOG // 0 INFRACTIONS TODAY // NEW RECORD'],
+      ['OPS', 'MAKO & HOOK // FILING ACCEPTED // CASE 5019-0412'],
+      ['OPS', 'CONSCRIPTION APPEAL // STATUS: DENIED'],
+      ['OPS', 'HANGAR 1 // REPAIR TICKETS OPEN: 4'],
+      ['OPS', 'PATROL ROUTE // DAWNLINE SHORE // SECTOR 4 CLEAR'],
+      ['OPS', 'DAWNLINE SHORE // LOCAL TRAFFIC // HEAVY'],
+      ['OPS', 'MSMC CENTRAL // QUARTERLY REPORT DUE // SEND IN UNION REALTIME'],
+      ['OPS', 'GREYSPACE CONTRACT // TERMS ACCEPTED // NO QUESTIONS LOGGED'],
+      ['OPS', 'ENLISTMENT FEE // BALANCE OUTSTANDING // DEDUCTED FROM SHARE'],
+      ['OPS', 'CASUALTY BOARD // UPDATED // PROMOTIONS PENDING'],
+      ['OPS', 'MSMC DETACHMENT 709 // STATUS: DEPLOYED'],
+      ['OPS', 'MILKRUN EVAL // DET. 709 // RESULTS SEALED'],
+      ['ROOK', 'Garbage men of the galaxy.  Somebody has to haul it.'],
+      ['VEY', 'Quarterly report is due.  Somebody tell me what we actually did.'],
+      ['ROOK', 'Seen worse.  Not by much.'],
+      ['QUILL', 'If this turns into a meeting, I am going back to my mech.'],
+      ['SIER', 'Checked.  Clear.  Next.'],
+      ['VEY', 'Pay posts after debrief.  Debrief starts when I stop being angry.'],
+      ['VEY', 'Whoever printed a lounge chair on company stock: I know.'],
+      ['VEY', 'New job on the board.  Read all of it this time.'],
+      ['VALE', 'Reminder: everything said on this channel is admissible.'],
+      ['VALE', 'Your complaint has been received and filed.  Somewhere.'],
+      ['VASIK', 'The Union thanks you for your service, however it began.'],
+      ['VASIK', 'You volunteered.  The paperwork says so, and paperwork does not lie.']
     ],
 
     // ---------- Mission briefs ----------

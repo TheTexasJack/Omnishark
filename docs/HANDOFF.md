@@ -1,6 +1,6 @@
 # Handoff
 
-*Updated 8 December 2026, v0.4.2.*
+*Updated 8 December 2026, v0.4.3.*
 
 ## Where things stand
 
@@ -12,6 +12,7 @@
 - v0.4.0: briefs live in `state.briefs` (saved per browser, kept by RESET SESSION), typed in WRITE A BRIEF on the control page.  `js/content.js` briefs are only the starting set.
 - v0.4.1: SAVE SETUP TO FILE and LOAD SETUP FROM FILE (Session card) move the whole state as one JSON file (`{ omnishark: "setup", state }`).  Loading runs `OMS.sync.fill` so older files gain new keys.
 - v0.4.2: logo teal skin.  `--line-hi` and `--ok` are #00F0D8, glows use rgba(0,240,216,a), `--line` #145A5C, `--dim` #6FB2AD, in `css/display.css` and `css/control.css`.
+- v0.4.3: Mirrorsmoke flavor in `js/content.js`.  Speakers OPS, VEY, VALE, VASIK (company) and KADE, SIER, QUILL, ROOK (crew, class `crew`).  The ambient ship log is the MSMC Detachment 709 company log, and the banks are COMPANY NET and LANDSHARKS.  Lines are original, so never paste book text into them.
 - R.O.C.K. is still named on the HOLD and HARD CUT tooltips, the Blackout DRIFTS AWAY box, and in code comments.  That is the shark identity step.
 
 ## How to run it

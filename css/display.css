@@ -105,6 +105,7 @@ body{color:var(--text);font-family:var(--f-mono);-webkit-font-smoothing:antialia
 .cl.horror b{color:#9fd3c7} .cl.horror .cl-text{color:#cfeee6;font-style:italic} .cl.horror .cl-ico{border-color:#9fd3c7;color:#9fd3c7}
 .cl.tac b{color:var(--line-hi)} .cl.tac .cl-text{color:var(--text);letter-spacing:.04em}
 .cl.ai b{color:#7fc8ff} .cl.ai .cl-text{color:#d8efff} .cl.ai .cl-ico{border-color:#7fc8ff;color:#7fc8ff}
+.cl.crew b{color:#ffffff} .cl.crew .cl-text{color:var(--text)} .cl.crew .cl-ico{border-color:var(--line-hi);color:var(--line-hi);font-weight:700}
 .cl.static .cl-text{color:var(--dim);letter-spacing:.06em;animation:flicker 1.3s infinite}
 .cl .caret{display:inline-block;width:.55em;height:1em;margin-left:2px;vertical-align:-.12em;background:var(--line-hi);animation:tip 1s steps(1) infinite}
 .rail-pulse{display:none;padding:14px 26px;border-top:2px solid var(--accent);color:var(--accent);font-size:20px;letter-spacing:.24em;animation:pulseBar 2.4s ease-in-out infinite}

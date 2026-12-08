@@ -2,6 +2,14 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.4.3 (2026-12-08)
+
+- Changed: the ship log is now the Mirrorsmoke company log (MIRRORSMOKE OPS): MSMC Detachment 709, payroll, invoices, greyspace contracts, the enlistment fee, quarterly reports, the casualty board, and Dawnline Shore patrols.  Crew chatter drifts in with it.
+- New: company voices S. VEY (handler), A. VALE (Mako & Hook legal), K. VASIK (Union ambassador), and the Landsharks crew: CMDR. I. KADE, A. SIER, M. QUILL, and ROOK.  Crew names show in white with a teal badge.
+- New: COMPANY NET and LANDSHARKS line banks on the NPC chatter card.
+- Changed: the chatter column is titled MIRRORSMOKE NET.
+- All lines are original writing.  Lore comes from Nathan and a paraphrase of the core book's Mirrorsmoke entry (p. 411).
+
 ## v0.4.2 (2026-12-08)
 
 - Changed: the skin now matches the shark logo.  Every highlight, bar, border, and glow is the logo's teal, and the frame lines and dim labels lean teal too.  Amber and the pink enemy border are unchanged.

@@ -2,6 +2,11 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.4.2 (2026-12-08)
+
+- Changed: the skin now matches the shark logo.  Every highlight, bar, border, and glow is the logo's teal, and the frame lines and dim labels lean teal too.  Amber and the pink enemy border are unchanged.
+- First release note for Jarrett's table: `docs/releases/v0.4.2.md`.
+
 ## v0.4.1 (2026-12-08)
 
 - New: SAVE SETUP TO FILE on the Session card downloads the whole GM control as one file: briefs, Lancers, enemies and their typed stats, clocks, counters, chatter, and settings.  LOAD SETUP FROM FILE puts all of it back exactly as saved, on any copy or computer.

@@ -1,6 +1,6 @@
 /* OMNISHARK GM control page.  Big buttons, readable in a dim room. */
 :root{
-  --bg:#020503; --panel:#07110a; --line:#1f5a2a; --line-hi:#66e07a; --text:#d9ffdc; --dim:#79a57f;
+  --bg:#02060b; --panel:#06121d; --line:#145a5c; --line-hi:#00f0d8; --text:#d8fff9; --dim:#6fb2ad;
   --accent:#ffb000; --alert:#ff4b3e;
   --f-mono:"Roboto Mono","DejaVu Sans Mono","Droid Sans Mono","Liberation Mono",monospace;
 }
@@ -189,8 +189,8 @@ body.held .top{border-bottom-color:var(--accent)}
 .ugrid td.c-temp{text-align:right;color:#fff}
 /* P (protocol) light: picker in the action panel and the grid column */
 .proto-pick button{width:auto;padding:0 8px}
-.proto-pick .p-green.on{background:#4cff7a;color:#000}
+.proto-pick .p-green.on{background:#00f8e8;color:#000}
 .proto-pick .p-yellow.on{background:#ffd23f;color:#000}
 .proto-pick .p-red.on{background:#ff4a4a;color:#000}
 .ugrid td.c-proto{text-align:center;font-weight:700}
-.ugrid td.c-proto.green{color:#4cff7a} .ugrid td.c-proto.yellow{color:#ffd23f} .ugrid td.c-proto.red{color:#ff4a4a}
+.ugrid td.c-proto.green{color:#00f8e8} .ugrid td.c-proto.yellow{color:#ffd23f} .ugrid td.c-proto.red{color:#ff4a4a}

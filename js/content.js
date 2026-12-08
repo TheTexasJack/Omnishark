@@ -48,8 +48,8 @@
 
     rock: {
       name: 'LANDSHARKS',
-      status: '<BLANK>',
-      lines: ['<BLANK>']
+      status: 'MIRRORSMOKE',
+      lines: ['LANDSHARKS']
     },
 
     // ---------- NPC chatter column ----------

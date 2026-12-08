@@ -2,6 +2,10 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.3.2 (2026-12-08)
+
+- Idle: MIRRORSMOKE, then LANDSHARKS, on the two lines under the logo name.
+
 ## v0.3.1 (2026-12-08)
 
 - The campaign name, THE GLASSHOUSE PROTOCOL, sits beside OMNISHARK in the top bar of every screen.

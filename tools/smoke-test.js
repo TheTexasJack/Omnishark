@@ -315,6 +315,9 @@ try {
   check(st.screen === 'idle', 'session starts on the Idle screen');
   check(C.locations.some((l) => l.id === st.locationId), 'default location exists');
   for (const k of Object.keys(S.counters)) check(st.counters[k] === S.counters[k].start, `default counter ${k}`);
+  check(Array.isArray(st.briefs) && st.briefs.length === C.briefs.length && st.briefs.some((b) => b.id === st.briefId), 'briefs start in the session state, with the default brief picked');
+  st.briefs[0].title = 'CHANGED';
+  check(C.briefs[0].title !== 'CHANGED', 'editing a brief in the session leaves the starting set alone');
 } catch (e) { check(false, `js/sync.js failed: ${e.message}`); }
 
 // ---------- Foundry bridge ----------

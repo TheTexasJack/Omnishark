@@ -39,14 +39,71 @@
     commit();
   });
 
-  C.briefs.forEach(function (B) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'brief-btn';
-    b.textContent = B.title;
-    b.setAttribute('data-brief', B.id);
-    b.addEventListener('click', function () { state.briefId = B.id; state.screen = 'brief'; commit(); });
-    $('briefs').appendChild(b);
+  // ---------- Mission briefs: buttons to show one, and the editor ----------
+  var BRIEF_FIELDS = ['title', 'tag', 'location', 'objective', 'details', 'success', 'failure'];
+  var briefSig = '', editId = null;
+  function briefs() {
+    if (!state.briefs || !state.briefs.length) state.briefs = JSON.parse(JSON.stringify(C.briefs));
+    return state.briefs;
+  }
+  function briefById(id) { var L = briefs(); for (var i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return null; }
+  function drawBriefs() {
+    var L = briefs();
+    if (!briefById(editId)) editId = briefById(state.briefId) ? state.briefId : L[0].id;
+    var sig = L.map(function (B) { return B.id + ':' + B.title; }).join('|');
+    if (sig !== briefSig) {
+      briefSig = sig;
+      $('briefs').textContent = '';
+      $('beWhich').textContent = '';
+      L.forEach(function (B) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'brief-btn';
+        b.textContent = B.title || '(NO TITLE)';
+        b.setAttribute('data-brief', B.id);
+        b.addEventListener('click', function () { state.briefId = B.id; state.screen = 'brief'; commit(); });
+        $('briefs').appendChild(b);
+        var o = document.createElement('option');
+        o.value = B.id;
+        o.textContent = B.title || '(NO TITLE)';
+        $('beWhich').appendChild(o);
+      });
+    }
+    $('beWhich').value = editId;
+    var B = briefById(editId);
+    BRIEF_FIELDS.forEach(function (f) {
+      var inp = $('be-' + f);
+      if (document.activeElement !== inp) inp.value = B[f] || '';
+    });
+  }
+  BRIEF_FIELDS.forEach(function (f) {
+    $('be-' + f).addEventListener('change', function () {
+      var B = briefById(editId);
+      if (!B) return;
+      B[f] = this.value.trim();
+      commit();
+    });
+  });
+  $('beWhich').addEventListener('change', function () { editId = this.value; draw(); });
+  $('beNew').addEventListener('click', function () {
+    var B = { id: 'b' + Date.now().toString(36) };
+    BRIEF_FIELDS.forEach(function (f) { B[f] = ''; });
+    B.title = 'NEW BRIEF';
+    briefs().push(B);
+    editId = B.id;
+    $('briefEdit').open = true;
+    commit();
+    $('be-title').focus();
+    $('be-title').select();
+  });
+  $('beDel').addEventListener('click', function () {
+    var B = briefById(editId);
+    if (!B || !window.confirm('Delete the brief ' + (B.title || '(NO TITLE)') + '?')) return;
+    state.briefs = briefs().filter(function (x) { return x.id !== B.id; });
+    if (!state.briefs.length) state.briefs = JSON.parse(JSON.stringify(C.briefs));
+    if (!briefById(state.briefId)) state.briefId = state.briefs[0].id;
+    editId = state.briefs[0].id;
+    commit();
   });
 
   C.locations.forEach(function (L) {
@@ -74,8 +131,10 @@
   $('reset').addEventListener('click', function () {
     if (!window.confirm('Reset the whole session on the TV?')) return;
     var seq = state.seq;
+    var kept = state.briefs;   // briefs are prep work: they survive a reset
     state = OMS.sync.defaultState();
     state.seq = seq;
+    if (kept && kept.length) { state.briefs = kept; state.briefId = kept[0].id; }
     commit();
     scheduleAmbient();
   });
@@ -226,6 +285,7 @@
     document.querySelectorAll('.screen-btn').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-screen') === state.screen);
     });
+    drawBriefs();
     document.querySelectorAll('.brief-btn').forEach(function (b) {
       b.classList.toggle('on', state.screen === 'brief' && b.getAttribute('data-brief') === state.briefId);
     });

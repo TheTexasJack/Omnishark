@@ -2,6 +2,11 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.4.0 (2026-12-08)
+
+- New: WRITE A BRIEF on the Mission brief card of the GM control.  Pick a brief or press NEW BRIEF, then type the title, tag, location, objective, known details, success, and failure.  Each box saves when you leave it, and the TV updates if it is showing that brief.  DELETE removes one.
+- Briefs live in the session saved in this browser, and RESET SESSION keeps them.
+
 ## v0.3.2 (2026-12-08)
 
 - Idle: MIRRORSMOKE, then LANDSHARKS, on the two lines under the logo name.

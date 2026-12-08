@@ -2,7 +2,7 @@
   "id": "omnishark",
   "title": "OMNISHARK Bridge",
   "description": "Sends the combat tracker, live mech numbers, and conditions from the GM's Foundry window to the OMNISHARK control page.  Read-only.  Hidden tokens are never sent.",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "authors": [{ "name": "TheTexasJack" }],
   "compatibility": { "minimum": "13", "verified": "13.351" },
   "relationships": { "systems": [{ "id": "lancer", "type": "system" }] },

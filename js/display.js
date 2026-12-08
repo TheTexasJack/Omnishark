@@ -209,7 +209,8 @@
   var shownBrief = null;   // "screen:briefId" last revealed, so the reveal only replays on a real change
 
   function drawBrief(s) {
-    var B = byId(C.briefs, s.briefId) || C.briefs[0];
+    var list = (s.briefs && s.briefs.length) ? s.briefs : C.briefs;
+    var B = byId(list, s.briefId) || list[0];
     $('briefTag').textContent = B.tag;
     $('briefTitle').textContent = B.title;
     $('briefLoc').textContent = B.location;

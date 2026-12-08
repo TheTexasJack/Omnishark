@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="omnishark-version" content="0.3.2">
+<meta name="omnishark-version" content="0.4.0">
 <title>OMNISHARK // GM control</title>
-<link rel="stylesheet" href="css/control.css?v=0.3.2">
+<link rel="stylesheet" href="css/control.css?v=0.4.0">
 </head>
 <body>
 <header class="top">
@@ -153,6 +153,22 @@
       <h2>Mission brief</h2>
       <div class="row wrap" id="briefs"></div>
       <p class="hint">Picks the brief and puts it on the TV.</p>
+      <details class="brief-edit" id="briefEdit">
+        <summary>WRITE A BRIEF</summary>
+        <div class="row wrap">
+          <select id="beWhich" title="The brief to edit"></select>
+          <button type="button" id="beNew">NEW BRIEF</button>
+          <button type="button" id="beDel" class="danger">DELETE</button>
+        </div>
+        <label class="field">Title <input id="be-title" type="text" placeholder="OPERATION NAME"></label>
+        <label class="field">Tag (top bar) <input id="be-tag" type="text" placeholder="MISSION 1 // STAGE 1"></label>
+        <label class="field">Location <input id="be-location" type="text" placeholder="Where the mission happens."></label>
+        <label class="field">Objective <textarea id="be-objective" rows="2"></textarea></label>
+        <label class="field">Known details <textarea id="be-details" rows="4"></textarea></label>
+        <label class="field">Success <textarea id="be-success" rows="2"></textarea></label>
+        <label class="field">Failure <textarea id="be-failure" rows="2"></textarea></label>
+        <p class="hint">Saves when you leave a box.  If the TV is showing this brief, it updates there too.  Briefs are kept in this browser and survive RESET SESSION.</p>
+      </details>
     </section>
 
     <section class="card">
@@ -172,18 +188,18 @@
 
 <footer class="foot">v<span id="ver"></span>.  Put the TV window on the TV, then press F or double-click it for full screen.</footer>
 
-<script src="js/config.js?v=0.3.2"></script>
-<script src="js/content.js?v=0.3.2"></script>
-<script src="js/roster.js?v=0.3.2"></script>
-<script src="js/combat.js?v=0.3.2"></script>
-<script src="js/worlds.js?v=0.3.2"></script>
-<script src="js/sync.js?v=0.3.2"></script>
-<script src="js/foundry-feed.js?v=0.3.2"></script>
-<script src="js/barks.js?v=0.3.2"></script>
-<script src="js/chatter-auto.js?v=0.3.2"></script>
-<script src="js/combat-control.js?v=0.3.2"></script>
-<script src="js/takeover-control.js?v=0.3.2"></script>
-<script src="js/missionmap-control.js?v=0.3.2"></script>
-<script src="js/control.js?v=0.3.2"></script>
+<script src="js/config.js?v=0.4.0"></script>
+<script src="js/content.js?v=0.4.0"></script>
+<script src="js/roster.js?v=0.4.0"></script>
+<script src="js/combat.js?v=0.4.0"></script>
+<script src="js/worlds.js?v=0.4.0"></script>
+<script src="js/sync.js?v=0.4.0"></script>
+<script src="js/foundry-feed.js?v=0.4.0"></script>
+<script src="js/barks.js?v=0.4.0"></script>
+<script src="js/chatter-auto.js?v=0.4.0"></script>
+<script src="js/combat-control.js?v=0.4.0"></script>
+<script src="js/takeover-control.js?v=0.4.0"></script>
+<script src="js/missionmap-control.js?v=0.4.0"></script>
+<script src="js/control.js?v=0.4.0"></script>
 </body>
 </html>

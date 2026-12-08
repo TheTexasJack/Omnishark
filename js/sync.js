@@ -19,6 +19,7 @@
       seq: 0,
       screen: 'idle',
       locationId: C.locations[0].id,
+      briefs: JSON.parse(JSON.stringify(C.briefs)),   // typed on the control page; js/content.js holds the starting set
       briefId: C.briefs[0].id,
       locksDone: 0,
       round: S.startRound,

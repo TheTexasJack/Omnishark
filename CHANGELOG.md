@@ -2,6 +2,10 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.4.6 (2026-12-08)
+
+- Changed: the credit text now reads "Created By:" next to the Pyric Seed wordmark, since the wordmark already spells the name.
+
 ## v0.4.5 (2026-12-08)
 
 - New: a small "Created by Pyric Seed Software" credit with the Pyric Seed wordmark at the very bottom of the GM control page.  It never shows on the TV.

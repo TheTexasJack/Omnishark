@@ -1,6 +1,6 @@
 # Handoff
 
-*Updated 8 December 2026, v0.4.0.*
+*Updated 8 December 2026, v0.4.1.*
 
 ## Where things stand
 
@@ -10,6 +10,7 @@
 - v0.2.0 scrubbed the old campaign's text.  `<BLANK>` marks words to write, `<GLITCH>` marks the old NHP voice.  The roster ships empty apart from one blank enemy.
 - v0.3.0: enemies are fully typed by hand (STAT BLOCK in the action panel, kept in `u.sb`, merged in `OMS.combat.enemyData`).  Faction names are `<BLANK>`.
 - v0.4.0: briefs live in `state.briefs` (saved per browser, kept by RESET SESSION), typed in WRITE A BRIEF on the control page.  `js/content.js` briefs are only the starting set.
+- v0.4.1: SAVE SETUP TO FILE and LOAD SETUP FROM FILE (Session card) move the whole state as one JSON file (`{ omnishark: "setup", state }`).  Loading runs `OMS.sync.fill` so older files gain new keys.
 - R.O.C.K. is still named on the HOLD and HARD CUT tooltips, the Blackout DRIFTS AWAY box, and in code comments.  That is the shark identity step.
 
 ## How to run it

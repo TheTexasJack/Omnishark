@@ -139,6 +139,43 @@
     scheduleAmbient();
   });
 
+  // ---------- Setup file: the whole GM control, saved to and loaded from one file ----------
+  $('setupSave').addEventListener('click', function () {
+    var file = { omnishark: 'setup', version: OMS.VERSION, saved: new Date().toISOString(), state: state };
+    var blob = new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'omnishark-setup-' + new Date().toISOString().slice(0, 16).replace(':', '') + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    $('setupStatus').textContent = 'Saved ' + a.download + ' to your downloads.';
+    $('setupStatus').hidden = false;
+  });
+  $('setupLoad').addEventListener('click', function () { $('setupFile').value = ''; $('setupFile').click(); });
+  $('setupFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var got;
+      try { got = JSON.parse(rd.result); } catch (e) { window.alert('That file is not an OMNISHARK setup file.'); return; }
+      if (!got || got.omnishark !== 'setup' || !got.state || typeof got.state !== 'object' || !got.state.combat) {
+        window.alert('That file is not an OMNISHARK setup file.');
+        return;
+      }
+      if (!window.confirm('Load ' + f.name + '?  Everything on this GM control is replaced by the file.')) return;
+      var seq = state.seq;
+      state = OMS.sync.fill(got.state);
+      state.seq = seq;
+      commit();
+      scheduleAmbient();
+      $('setupStatus').textContent = 'Loaded ' + f.name + ' (saved ' + String(got.saved || '').slice(0, 16).replace('T', ' ') + ').';
+      $('setupStatus').hidden = false;
+    };
+    rd.readAsText(f);
+  });
+
   $('openTv').addEventListener('click', function () {
     window.open('display.html', 'omnishark-tv', 'popup,width=960,height=540');
   });

@@ -318,6 +318,10 @@ try {
   check(Array.isArray(st.briefs) && st.briefs.length === C.briefs.length && st.briefs.some((b) => b.id === st.briefId), 'briefs start in the session state, with the default brief picked');
   st.briefs[0].title = 'CHANGED';
   check(C.briefs[0].title !== 'CHANGED', 'editing a brief in the session leaves the starting set alone');
+  const old = JSON.parse(JSON.stringify(ctx.OMS.sync.defaultState()));
+  delete old.briefs; delete old.counters.mines; old.round = 4;
+  const back = ctx.OMS.sync.fill(old);
+  check(back.round === 4 && Array.isArray(back.briefs) && typeof back.counters.mines === 'number', 'a setup file from an older version is filled in, and keeps what it has');
 } catch (e) { check(false, `js/sync.js failed: ${e.message}`); }
 
 // ---------- Foundry bridge ----------

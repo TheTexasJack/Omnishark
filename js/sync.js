@@ -37,18 +37,21 @@
     };
   }
 
-  function load() {
+  // Fill in anything a newer version added, so an older save (or a setup file) still works.
+  function fill(saved) {
     var base = defaultState();
+    for (var k in base) if (!(k in saved)) saved[k] = base[k];
+    for (k in base.counters) if (!(k in saved.counters)) saved.counters[k] = base.counters[k];
+    for (k in base.clocks) if (!(k in saved.clocks)) saved.clocks[k] = base.clocks[k];
+    return saved;
+  }
+
+  function load() {
     try {
       var raw = root.localStorage.getItem(CFG.storageKey);
-      if (!raw) return base;
-      var saved = JSON.parse(raw);
-      // Fill in anything a newer version added.
-      for (var k in base) if (!(k in saved)) saved[k] = base[k];
-      for (k in base.counters) if (!(k in saved.counters)) saved.counters[k] = base.counters[k];
-      for (k in base.clocks) if (!(k in saved.clocks)) saved.clocks[k] = base.clocks[k];
-      return saved;
-    } catch (e) { return base; }
+      if (!raw) return defaultState();
+      return fill(JSON.parse(raw));
+    } catch (e) { return defaultState(); }
   }
 
   function save(state) {
@@ -61,6 +64,7 @@
   OMS.sync = {
     defaultState: defaultState,
     load: load,
+    fill: fill,
 
     // Control side: publish the whole state.
     publish: function (state) {

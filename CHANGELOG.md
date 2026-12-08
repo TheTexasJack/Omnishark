@@ -2,6 +2,11 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.4.1 (2026-12-08)
+
+- New: SAVE SETUP TO FILE on the Session card downloads the whole GM control as one file: briefs, Lancers, enemies and their typed stats, clocks, counters, chatter, and settings.  LOAD SETUP FROM FILE puts all of it back exactly as saved, on any copy or computer.
+- Notes on the Session and brief cards say where things are kept: in this browser only, separately for the GitHub Pages copy and the Foundry copy.
+
 ## v0.4.0 (2026-12-08)
 
 - New: WRITE A BRIEF on the Mission brief card of the GM control.  Pick a brief or press NEW BRIEF, then type the title, tag, location, objective, known details, success, and failure.  Each box saves when you leave it, and the TV updates if it is showing that brief.  DELETE removes one.

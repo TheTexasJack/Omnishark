@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="omnishark-version" content="0.4.0">
+<meta name="omnishark-version" content="0.4.1">
 <title>OMNISHARK // GM control</title>
-<link rel="stylesheet" href="css/control.css?v=0.4.0">
+<link rel="stylesheet" href="css/control.css?v=0.4.1">
 </head>
 <body>
 <header class="top">
@@ -112,8 +112,15 @@
 
   <section class="card">
     <h2>Session</h2>
-    <p class="hint">Reset puts every screen, lock, counter, and clock back to the start of the session.</p>
+    <p class="hint">Reset puts every screen, lock, counter, and clock back to the start of the session.  Briefs stay.</p>
     <button type="button" id="reset" class="danger">RESET SESSION</button>
+    <div class="row wrap setup-row">
+      <button type="button" id="setupSave" title="Download everything on this GM control as one file">SAVE SETUP TO FILE</button>
+      <button type="button" id="setupLoad" title="Put back everything from a setup file">LOAD SETUP FROM FILE</button>
+      <input type="file" id="setupFile" accept=".json,application/json" hidden>
+    </div>
+    <p class="hint ok" id="setupStatus" hidden></p>
+    <p class="hint">The GM control saves itself in this browser only.  The GitHub Pages copy and the Foundry copy each keep their own, and clearing the browser wipes it.  SAVE SETUP TO FILE downloads everything: briefs, Lancers, enemies and their stats, clocks, counters, chatter, and settings.  LOAD SETUP FROM FILE puts all of it back exactly as saved, on any copy or computer, and replaces what is here now.</p>
   </section>
 </main>
   <aside class="side">
@@ -167,7 +174,8 @@
         <label class="field">Known details <textarea id="be-details" rows="4"></textarea></label>
         <label class="field">Success <textarea id="be-success" rows="2"></textarea></label>
         <label class="field">Failure <textarea id="be-failure" rows="2"></textarea></label>
-        <p class="hint">Saves when you leave a box.  If the TV is showing this brief, it updates there too.  Briefs are kept in this browser and survive RESET SESSION.</p>
+        <p class="hint">Saves when you leave a box.  If the TV is showing this brief, it updates there too.</p>
+        <p class="hint">Briefs are kept in this browser and survive RESET SESSION.  To keep them safe or move them to another copy or computer, use SAVE SETUP TO FILE on the Session card.</p>
       </details>
     </section>
 
@@ -188,18 +196,18 @@
 
 <footer class="foot">v<span id="ver"></span>.  Put the TV window on the TV, then press F or double-click it for full screen.</footer>
 
-<script src="js/config.js?v=0.4.0"></script>
-<script src="js/content.js?v=0.4.0"></script>
-<script src="js/roster.js?v=0.4.0"></script>
-<script src="js/combat.js?v=0.4.0"></script>
-<script src="js/worlds.js?v=0.4.0"></script>
-<script src="js/sync.js?v=0.4.0"></script>
-<script src="js/foundry-feed.js?v=0.4.0"></script>
-<script src="js/barks.js?v=0.4.0"></script>
-<script src="js/chatter-auto.js?v=0.4.0"></script>
-<script src="js/combat-control.js?v=0.4.0"></script>
-<script src="js/takeover-control.js?v=0.4.0"></script>
-<script src="js/missionmap-control.js?v=0.4.0"></script>
-<script src="js/control.js?v=0.4.0"></script>
+<script src="js/config.js?v=0.4.1"></script>
+<script src="js/content.js?v=0.4.1"></script>
+<script src="js/roster.js?v=0.4.1"></script>
+<script src="js/combat.js?v=0.4.1"></script>
+<script src="js/worlds.js?v=0.4.1"></script>
+<script src="js/sync.js?v=0.4.1"></script>
+<script src="js/foundry-feed.js?v=0.4.1"></script>
+<script src="js/barks.js?v=0.4.1"></script>
+<script src="js/chatter-auto.js?v=0.4.1"></script>
+<script src="js/combat-control.js?v=0.4.1"></script>
+<script src="js/takeover-control.js?v=0.4.1"></script>
+<script src="js/missionmap-control.js?v=0.4.1"></script>
+<script src="js/control.js?v=0.4.1"></script>
 </body>
 </html>

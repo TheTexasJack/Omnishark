@@ -124,6 +124,26 @@
     },
     isArmorSet: function (u) { return typeof u.armor === 'number'; },
 
+    // Repair cap: player Lancers only (never enemies or deployables).  Max = the GM's MAX (u.base.repair),
+    // then Foundry's (u.max.repair), then the config default.  u.repair = current; unset means full.
+    hasRepair: function (u) { return u.side === 'party' && !u.deploy; },
+    repairMax: function (u) {
+      var g = u.base || {}, m = u.max || {};
+      return g.repair > 0 ? g.repair : m.repair > 0 ? m.repair : OMS.CONFIG.combat.repairDefault;
+    },
+    repair: function (u) {
+      var mx = this.repairMax(u);
+      return typeof u.repair === 'number' ? Math.max(0, Math.min(mx, u.repair)) : mx;
+    },
+    setRepairMax: function (u, n) {
+      var old = this.repairMax(u), cur = this.repair(u);
+      n = Math.floor(Number(n) || 0);
+      if (n > 0) { u.base = u.base || {}; u.base.repair = n; }
+      else if (u.base) { delete u.base.repair; if (!Object.keys(u.base).length) delete u.base; }
+      var now = this.repairMax(u);
+      u.repair = cur === old ? now : Math.min(cur, now);
+    },
+
     // Is this max the GM's own number (not the roster's or Foundry's)?
     isBase: function (u, k) { return !!(u.base && u.base[k] > 0); },
 

@@ -96,7 +96,12 @@
     c.appendChild(tempRow(u));
     c.appendChild(bar('HEAT', u.heat, M.heat, 'heat'));
     var pr = el('div', 'pc-pips');
-    pr.appendChild(pips('STRUCT', u.structure, M.structure, 'st'));
+    if (K.hasRepair(u)) {
+      var sr = el('div', 'pip-pair');
+      sr.appendChild(pips('STRUCT', u.structure, M.structure, 'st'));
+      sr.appendChild(pips('REPAIR', K.repair(u), K.repairMax(u), 'rp'));
+      pr.appendChild(sr);
+    } else pr.appendChild(pips('STRUCT', u.structure, M.structure, 'st'));
     pr.appendChild(pips('STRESS', u.stress, M.stress, 'ss'));
     c.appendChild(pr);
     c.appendChild(foot(u));

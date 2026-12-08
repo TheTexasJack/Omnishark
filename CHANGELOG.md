@@ -2,6 +2,11 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.5.0 (2026-12-08)
+
+- New: REPAIR cap for player Lancers (never enemies or deployables).  Starts at 4 (`repairDefault` in js/config.js).  The action panel has a REPAIR stepper next to STR and a REPAIR box in the MAX row, and the grid has a REPAIR column.  The TV Lancer card shows REPAIR pips to the right of STRUCT.  SAVE SETUP TO FILE keeps it.
+- Foundry: the bridge sends a mech's repairs, so a linked Lancer follows Foundry's repair cap, and the stepper writes back when WRITE TO FOUNDRY is on.  Without Foundry the hand-entered numbers work as they are.
+
 ## v0.4.6 (2026-12-08)
 
 - Changed: the credit text now reads "Created By:" next to the Pyric Seed wordmark, since the wordmark already spells the name.

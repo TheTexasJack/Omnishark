@@ -96,10 +96,10 @@
     return C.combat.levels[u.reveal] + (u.live ? ' + LIVE' : u.snap ? ' (R' + u.snap.round + ')' : '');
   }
 
-  var COLS = ['NAME', 'TYPE', 'HP', 'TEMP', 'HEAT', 'STRUCT', 'STRESS', 'ARMOR', 'EL', 'P', 'STATUS', 'TURN', 'REVEAL', 'FOUNDRY'];
+  var COLS = ['NAME', 'TYPE', 'HP', 'TEMP', 'HEAT', 'STRUCT', 'REPAIR', 'STRESS', 'ARMOR', 'EL', 'P', 'STATUS', 'TURN', 'REVEAL', 'FOUNDRY'];
   function buildGridRow(u) {
     var uid = u.uid, tr = el('tr', 'g-' + u.side), cells = {};
-    ['name', 'type', 'hp', 'temp', 'heat', 'structure', 'stress', 'armor', 'elev', 'proto', 'status', 'turn', 'reveal'].forEach(function (k) {
+    ['name', 'type', 'hp', 'temp', 'heat', 'structure', 'repair', 'stress', 'armor', 'elev', 'proto', 'status', 'turn', 'reveal'].forEach(function (k) {
       cells[k] = el('td', 'c-' + k);
       tr.appendChild(cells[k]);
     });
@@ -116,6 +116,8 @@
         cells[k].textContent = x.deploy && k !== 'hp' ? '-' : x[k] + '/' + m[k] + (K.isBase(x, k) && !x.deploy ? '*' : '');
         cells[k].classList.toggle('is-base', K.isBase(x, k));
       });
+      cells.repair.textContent = K.hasRepair(x) ? K.repair(x) + '/' + K.repairMax(x) + (K.isBase(x, 'repair') ? '*' : '') : '-';
+      cells.repair.classList.toggle('is-base', K.isBase(x, 'repair'));
       cells.elev.textContent = K.elev(x);
       cells.armor.textContent = K.armor(x) + (K.isArmorSet(x) ? '*' : '');
       cells.armor.classList.toggle('is-base', K.isArmorSet(x));
@@ -359,6 +361,22 @@
       api.commit();
     }));
     P.steps = {};
+    // REPAIR: player Lancers only.  On a linked unit it goes to Foundry's repairs.
+    function repairStepper() {
+      var w = el('span', 'mini'), out = el('output');
+      w.appendChild(el('span', 'mini-k', 'REPAIR'));
+      function step(u, by) {
+        if (!K.hasRepair(u)) return;
+        u.repair = clamp(K.repair(u) + by, 0, K.repairMax(u));
+        if (writes(u)) write(u, 'repair', { stat: 'repairs', value: u.repair });
+      }
+      w.appendChild(btn('-', 'sm', act(function (u) { step(u, -1); })));
+      w.appendChild(out);
+      w.appendChild(btn('+', 'sm', act(function (u) { step(u, 1); })));
+      P.repair = out;
+      P.repairW = w;
+      return w;
+    }
     [['hp', 'HP'], ['heat', 'HEAT'], ['structure', 'STR'], ['stress', 'STRESS']].forEach(function (d) {
       var k = d[0], w = el('span', 'mini'), out = el('output');
       w.appendChild(el('span', 'mini-k', d[1]));
@@ -373,6 +391,7 @@
       (P.stepW = P.stepW || {})[k] = w;
       r1.appendChild(w);
       if (k === 'hp') r1.appendChild(tempStepper());
+      if (k === 'structure') r1.appendChild(repairStepper());
     });
     // Armor: the GM's own number, never sent to Foundry.  RESET MAX puts the stat block's armor back.
     var wa = el('span', 'mini'), ao = el('output');
@@ -426,8 +445,23 @@
       (P.baseW = P.baseW || {})[k] = w;
       rMax.appendChild(w);
     });
+    var wr = el('span', 'mini'), ri = el('input', 'base-in');
+    wr.appendChild(el('span', 'mini-k', 'REPAIR'));
+    ri.type = 'number';
+    ri.min = '0';
+    ri.max = String(CFG.combat.baseMax);
+    ri.title = 'Max REPAIR.  Clear it to go back to Foundry or the default (' + CFG.combat.repairDefault + ').';
+    ri.addEventListener('change', act(function (u) {
+      if (!K.hasRepair(u)) return;
+      K.setRepairMax(u, ri.value.trim() === '' ? 0 : clamp(Math.floor(Number(ri.value) || 0), 0, CFG.combat.baseMax));
+    }));
+    wr.appendChild(ri);
+    P.repairBase = ri;
+    P.repairBaseW = wr;
+    rMax.appendChild(wr);
     rMax.appendChild(btn('RESET MAX', 'sm', act(function (u) {
       ['hp', 'heat', 'structure', 'stress'].forEach(function (k) { if (K.isBase(u, k)) K.setBase(u, k, 0); });
+      if (K.hasRepair(u) && K.isBase(u, 'repair')) K.setRepairMax(u, 0);
       delete u.armor;
     })));
     P.baseHint = el('span', 'hint');
@@ -570,6 +604,13 @@
     P.armor.textContent = K.armor(u) + (K.isArmorSet(u) ? '*' : '');
     Object.keys(P.proto).forEach(function (k) { P.proto[k].classList.toggle('on', K.proto(u) === k); });
     P.temp.textContent = u.overshield || 0;
+    var rp = K.hasRepair(u);
+    P.repairW.hidden = P.repairBaseW.hidden = !rp;
+    if (rp) {
+      P.repair.textContent = K.repair(u) + '/' + K.repairMax(u);
+      if (document.activeElement !== P.repairBase) P.repairBase.value = K.repairMax(u);
+      P.repairBase.classList.toggle('on', K.isBase(u, 'repair'));
+    }
     // Deployables: HP and elevation only.
     var dep = !!u.deploy;
     ['heat', 'structure', 'stress'].forEach(function (k) { P.stepW[k].hidden = dep; P.baseW[k].hidden = dep; });
@@ -579,7 +620,7 @@
       if (document.activeElement !== P.base[k]) P.base[k].value = m[k];
       P.base[k].classList.toggle('on', K.isBase(u, k));
     });
-    P.baseHint.textContent = ['hp', 'heat', 'structure', 'stress'].some(function (k) { return K.isBase(u, k); }) || K.isArmorSet(u)
+    P.baseHint.textContent = ['hp', 'heat', 'structure', 'stress', 'repair'].some(function (k) { return K.isBase(u, k); }) || K.isArmorSet(u)
       ? '* = your own number (max or armor).  It wins over the roster and Foundry until you RESET MAX.'
       : 'Type a new max and press Enter.';
     var fc = u.fcond || [];

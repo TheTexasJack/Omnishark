@@ -107,6 +107,11 @@
           m[k] = c[k].max;
           if (!keep(u, k)) u[k] = c[k].value;
         });
+        // Repairs: Lancers only.  An older bridge doesn't send them, and then the GM's numbers stay.
+        if (c.repairs && c.repairs.max > 0 && u.side === 'party' && !u.deploy) {
+          m.repair = c.repairs.max;
+          if (!keep(u, 'repair')) u.repair = c.repairs.value;
+        }
         u.max = m;
         // Overshield = TEMP HP.  An older bridge doesn't send it, and then the GM's number stays.
         if (c.overshield && !keep(u, 'overshield')) u.overshield = c.overshield.value;

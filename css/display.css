@@ -178,6 +178,12 @@ body{color:var(--text);font-family:var(--f-mono);-webkit-font-smoothing:antialia
 .pips i{width:18px;height:18px;border:2px solid var(--line-hi);display:block}
 .pips i.on{background:var(--line-hi)}
 .pip-row.ss .pips i{border-color:var(--accent)} .pip-row.ss .pips i.on{background:var(--accent)}
+/* STRUCT and REPAIR share one line on a Lancer card, REPAIR on the right */
+.pip-pair{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pip-row.rp{grid-template-columns:auto auto;gap:6px}
+.pip-row.rp .bar-k{font-size:.8em;letter-spacing:.08em}
+.pip-row.rp .pips{gap:3px} .pip-row.rp .pips i{width:13px;height:13px}
+.pip-row.rp .pips i{border-color:var(--white)} .pip-row.rp .pips i.on{background:var(--white)}
 .conds{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
 /* Card footer: conditions left, elevation bottom right */
 .card-foot{display:flex;align-items:flex-end;gap:10px;margin-top:auto}

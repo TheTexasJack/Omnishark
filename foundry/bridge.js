@@ -104,6 +104,7 @@ function unitInfo(token, combat, combatant) {
     heat: num(sys.heat),
     structure: num(sys.structure),
     stress: num(sys.stress),
+    repairs: num(sys.repairs),         // Lancer mech repair cap (absent on NPCs)
     burn: n(sys.burn),   // Lancer's Burn counter on the sheet
     inTracker: !!combatant,
     act: act ? { value: n(act.value), max: n(act.max) } : null,
@@ -188,7 +189,7 @@ function queue() {
 // ---------- Write-back from the control page ----------
 // Only a token the bridge would send (on the GM's scene, visible, not a prop) can be changed,
 // only these numbers (kept between 0 and their max), these statuses, and the combatant's activations.
-const STATS = ['hp', 'heat', 'structure', 'stress', 'overshield'];
+const STATS = ['hp', 'heat', 'structure', 'stress', 'overshield', 'repairs'];
 const STATUSES = ['lockon', 'shredded', 'jammed', 'impaired', 'slow', 'immobilized', 'stunned', 'prone', 'invisible',
   'hidden', 'exposed', 'engaged', 'dangerzone', 'shutdown', 'burn', 'downandout', 'bolster', 'flying', 'cover_hard', 'cover_soft',
   'resistance_burn', 'resistance_energy', 'resistance_explosive', 'resistance_heat', 'resistance_kinetic', 'npc_tier_1', 'npc_tier_2', 'npc_tier_3'];

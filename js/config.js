@@ -4,7 +4,7 @@
   'use strict';
   var OMS = root.OMS = root.OMS || {};
 
-  OMS.VERSION = '0.4.6';
+  OMS.VERSION = '0.5.0';
 
   OMS.CONFIG = {
     // The TV is drawn on a fixed stage, then scaled to fit the window.  16:9 for a 1080p TV.
@@ -110,7 +110,8 @@
       statMax: 99,             // STAT BLOCK: highest EVA, E-DEF, SPEED, SENSOR, or SAVE the GM can type
       skillMin: -9, skillMax: 9,   // STAT BLOCK: range for HULL, AGILITY, SYSTEMS, ENGINEERING
       protoDefault: 'green',   // the P (protocol) light on each TV card: green, yellow, red, or off (hidden)
-      tempMax: 99,             // highest TEMP HP (Lancer overshield) the GM can step to
+      tempMax: 99,
+      repairDefault: 4,        // REPAIR cap every player Lancer starts with (current and max editable on the control page)             // highest TEMP HP (Lancer overshield) the GM can step to
       // ADD LANCER with NEW (BLANK): starting name and max values, all editable on the control page
       newLancer: { label: 'NEW LANCER', hp: 10, heatcap: 6, structure: 4, stress: 4 },
       // ADD TO PARTY with DEPLOYABLE: a player's turret or drone.  HP and elevation only.

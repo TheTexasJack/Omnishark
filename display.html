@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="omnishark-version" content="0.1.0">
+<title>OMNISHARK // TV</title>
+<link rel="stylesheet" href="css/display.css?v=0.1.0">
+</head>
+<body>
+<div id="stage" class="stage">
+
+  <!-- IDLE: R.O.C.K., the EP-7 lock tracker, and the ship status strip -->
+  <section class="screen" data-screen="idle">
+    <header class="bar">
+      <div class="bar-l"><b id="idleTitle"></b><span id="idleCampaign"></span></div>
+      <div class="bar-c" id="idleShip"></div>
+      <div class="bar-r" id="idleClock">--:--</div>
+    </header>
+
+    <div class="idle-main">
+      <div class="idle-rock">
+        <img class="rock" id="rock" src="assets/shark-logo.png" alt="">
+        <div class="rock-name" id="rockName"></div>
+        <div class="rock-status" id="rockStatus"></div>
+        <div class="rock-line" id="rockLine"></div>
+      </div>
+
+      <div class="idle-locks">
+        <div class="panel-title" id="locksTitle"></div>
+        <ol class="locks" id="locks"></ol>
+      </div>
+    </div>
+
+    <footer class="strip" id="strip"></footer>
+  </section>
+
+  <!-- MISSION BRIEF -->
+  <section class="screen" data-screen="brief">
+    <header class="bar">
+      <div class="bar-l"><b class="js-title"></b><span class="js-campaign"></span></div>
+      <div class="bar-c" id="briefTag"></div>
+      <div class="bar-r js-clock">--:--</div>
+    </header>
+    <div class="brief" id="brief">
+      <div class="b-head r">
+        <div class="b-kicker" id="briefKicker"></div>
+        <h1 class="b-title" id="briefTitle"></h1>
+        <div class="b-loc" id="briefLoc"></div>
+      </div>
+      <div class="b-main">
+        <div class="b-left">
+          <div class="b-block b-obj r"><div class="b-k" id="lblObjective"></div><div class="b-v" id="briefObjective"></div></div>
+          <div class="b-block r"><div class="b-k" id="lblDetails"></div><div class="b-v" id="briefDetails"></div></div>
+        </div>
+        <div class="b-right">
+          <div class="b-block b-ok r"><div class="b-k" id="lblSuccess"></div><div class="b-v" id="briefSuccess"></div></div>
+          <div class="b-block b-bad r"><div class="b-k" id="lblFailure"></div><div class="b-v" id="briefFailure"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMBAT HUD (the chatter column sits on the right) -->
+  <section class="screen" data-screen="combat">
+    <header class="bar">
+      <div class="bar-l"><b class="js-title"></b><span class="js-campaign"></span></div>
+      <div class="bar-c" id="cbEncounter"></div>
+      <div class="bar-r js-clock">--:--</div>
+    </header>
+    <div class="cb">
+      <div class="cb-round">
+        <div class="cb-rnum"><span id="cbRoundLbl"></span> <b id="cbRound">1</b></div>
+        <div class="cb-tally" id="cbTally"></div>
+      </div>
+      <div class="cb-party" id="cbParty"></div>
+      <div class="cb-enemies" id="cbEnemies"></div>
+      <div class="cb-clocks" id="cbClocks"></div>
+    </div>
+  </section>
+
+  <!-- PLANETARY SCAN: one world, picked on the control page -->
+  <section class="screen" data-screen="scan" id="scanScreen">
+    <header class="bar">
+      <div class="bar-l"><b class="js-title"></b><span class="js-campaign"></span></div>
+      <div class="bar-c" id="scanTag"></div>
+      <div class="bar-r js-clock">--:--</div>
+    </header>
+    <div class="ps" id="ps"></div>
+  </section>
+
+  <!-- MISSION MAP: where the party is on the ship, and how far along the mission is -->
+  <section class="screen" data-screen="map" id="mmScreen">
+    <header class="bar">
+      <div class="bar-l"><b class="js-title"></b><span class="js-campaign"></span></div>
+      <div class="bar-c"><span id="mmTitle"></span> // <span id="mmTag"></span></div>
+      <div class="bar-r js-clock">--:--</div>
+    </header>
+    <div class="mm-box" id="mmBox"><div class="mm" id="mm"></div></div>
+    <footer class="mm-foot">
+      <div class="mm-head">
+        <div class="mm-now"><span class="mm-k" id="mmNowK"></span><b id="mmNow"></b><span id="mmNowPlace"></span></div>
+        <div class="mm-prog"><span class="mm-k" id="mmProgK"></span><b id="mmCount"></b><div class="mm-track"><div class="mm-bar" id="mmBar"></div></div></div>
+      </div>
+      <ol class="mm-steps" id="mmSteps"></ol>
+    </footer>
+  </section>
+
+  <!-- TAKEOVER: full-screen moments.  Overlay types (intrusion, stamp) draw in #tkOver instead. -->
+  <section class="screen" data-screen="takeover"><div id="tk"></div></section>
+
+  <!-- Placeholder for screens that are not built yet -->
+  <section class="screen" data-screen="pending">
+    <div class="pending">
+      <div class="pending-title" id="pendingTitle"></div>
+      <div class="pending-sub">STANDING BY</div>
+    </div>
+  </section>
+
+  <!-- NPC chatter column, shown on the screens listed in content.chatterScreens -->
+  <aside class="rail" id="rail">
+    <div class="rail-title" id="railTitle"></div>
+    <ol class="rail-log" id="railLog"></ol>
+  </aside>
+
+  <div class="tk-over" id="tkOver"></div>
+
+  <!-- Fade between screens: black with a tiny R.O.C.K. in the corner -->
+  <div class="veil" id="veil"><img id="veilRock" alt=""></div>
+  <!-- HOLD: watch R.O.C.K. while the GM sets things up -->
+  <div class="hold" id="hold"><img id="holdRock" alt=""></div>
+  <!-- The R.O.C.K. wipe -->
+  <div class="wipe" id="wipe"><div class="wipe-word" id="wipeWord"></div><img id="wipeRock" alt=""></div>
+  <!-- Control page preview only: the TV is held and this is the staged state -->
+  <div class="staged" id="staged"></div>
+
+  <div class="scan" aria-hidden="true"></div>
+</div>
+
+<script src="js/config.js?v=0.1.0"></script>
+<script src="js/content.js?v=0.1.0"></script>
+<script src="js/roster.js?v=0.1.0"></script>
+<script src="js/combat.js?v=0.1.0"></script>
+<script src="js/worlds.js?v=0.1.0"></script>
+<script src="js/sync.js?v=0.1.0"></script>
+<script src="js/combat-display.js?v=0.1.0"></script>
+<script src="js/takeover-display.js?v=0.1.0"></script>
+<script src="js/scan-display.js?v=0.1.0"></script>
+<script src="js/missionmap-display.js?v=0.1.0"></script>
+<script src="js/stage-fx.js?v=0.1.0"></script>
+<script src="js/display.js?v=0.1.0"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+/* OMNISHARK GM control page.  Big buttons, readable in a dim room. */
+:root{
+  --bg:#020503; --panel:#07110a; --line:#1f5a2a; --line-hi:#66e07a; --text:#d9ffdc; --dim:#79a57f;
+  --accent:#ffb000; --alert:#ff4b3e;
+  --f-mono:"Roboto Mono","DejaVu Sans Mono","Droid Sans Mono","Liberation Mono",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-mono)}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 20px;background:var(--panel);border-bottom:2px solid var(--line)}
+h1{margin:0;font-size:22px;letter-spacing:.16em;color:var(--line-hi);flex:1}
+h1 span{color:var(--dim);font-size:15px;letter-spacing:.1em}
+h2{margin:0 0 12px;font-size:15px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.link{font-size:14px;letter-spacing:.1em;color:var(--alert)}
+.link.ok{color:var(--line-hi)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;padding:16px 20px}
+.card{background:var(--panel);border:1px solid var(--line);padding:16px}
+.row{display:flex;gap:10px}
+.wrap{flex-wrap:wrap}
+button,select{font:inherit;color:var(--text);background:#000;border:2px solid var(--line);min-height:52px;padding:0 16px;letter-spacing:.08em;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--line-hi);outline:none}
+button.on{background:var(--line-hi);border-color:var(--line-hi);color:#000;font-weight:700}
+button.primary{border-color:var(--accent);color:var(--accent)}
+button.danger{border-color:var(--alert);color:var(--alert)}
+.screen-btn{flex:1 1 140px}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;font-size:15px}
+select{min-width:0;flex:1;max-width:100%}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:56px;padding:0;font-size:24px}
+.stepper output{min-width:70px;text-align:center;font-size:22px;color:var(--accent)}
+.hint{margin:0 0 12px;color:var(--dim);font-size:14px;line-height:1.5}
+.foot{padding:12px 20px 24px;color:var(--dim);font-size:13px}
+.wide{grid-column:1/-1}
+.say{display:flex;gap:10px;margin:12px 0}
+.say input{flex:1;min-width:0;font:inherit;color:var(--text);background:#000;border:2px solid var(--line);min-height:52px;padding:0 14px}
+.say input:focus{border-color:var(--line-hi);outline:none}
+.say select{flex:0 0 auto;min-width:130px}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;padding:10px 0;font-size:15px;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;padding-bottom:8px}
+.line-btn{text-align:left;min-height:48px;padding:8px 12px;letter-spacing:0;font-size:14px;line-height:1.35;text-transform:none}
+.line-btn b{display:inline-block;min-width:78px;letter-spacing:.08em}
+.line-btn.rem b{color:#c79bff} .line-btn.rhant b{color:var(--line-hi)} .line-btn.remnant b{color:var(--accent)} .line-btn.sys b{color:var(--dim)} .line-btn.pirate b{color:#ff6ad5} .line-btn.kraven b{color:var(--alert)}
+.line-btn.used{opacity:.5}
+.line-btn.horror b,.ac-item.horror b{color:#9fd3c7} .line-btn.tac b,.ac-item.tac b{color:var(--line-hi)} .line-btn.ai b,.ac-item.ai b{color:#7fc8ff}
+.ac-item.pirate b{color:#ff6ad5} .ac-item.kraven b{color:var(--alert)} .ac-item.remnant b{color:var(--accent)}
+.ac-row{margin-top:10px;align-items:center}
+.ac-row .hint{margin:0}
+.ac-pick{margin-top:8px;align-items:center;gap:6px}
+.ac-pick select{max-width:220px}
+.ac-queue{list-style:none;margin:8px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.ac-item{display:flex;gap:8px;align-items:center;border:1px solid var(--line);padding:6px 8px}
+.ac-text{flex:1;font-size:14px;line-height:1.35}
+.ac-text b{margin-right:6px;letter-spacing:.08em}
+.ac-empty{border:0;padding:0}
+.ap-ai{align-items:center;margin-top:6px}
+.ap-ai .ai-name{min-width:220px;font:inherit;font-size:16px;color:#ffd6f3;background:#000;border:2px solid var(--line);min-height:36px;padding:0 8px}
+.ap-ai .ai-name.on{border-color:var(--line-hi)}
+.ap-ai .hint{margin:0}
+.hint.ok{color:var(--line-hi)} .hint.bad{color:var(--alert)}
+.layout{display:flex;align-items:flex-start;gap:0}
+.layout main{flex:1;min-width:0}
+.side{position:sticky;top:90px;flex:0 0 auto;width:calc(var(--preview-w,480px) + 36px);margin:16px 20px 16px 0;display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 106px);overflow-y:auto}
+.side .card{padding:12px 16px}
+@media (max-width:1100px){.layout{flex-direction:column-reverse}.side{position:static;width:auto;max-height:none;overflow:visible;margin:16px 20px 0}}
+.preview-card summary{color:var(--dim)}
+.preview-frame{position:relative;width:100%;max-width:var(--preview-w,480px);aspect-ratio:16/9;border:2px solid var(--line);background:#000;overflow:hidden}
+.preview-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.preview-card details{border-top:0;padding:0}
+.preview-card summary{padding-top:0}
+.link.bad{color:var(--alert);max-width:520px;line-height:1.4}
+.brief-btn{flex:1 1 180px}
+h3{margin:16px 0 8px;font-size:13px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+button.sm{min-height:40px;padding:0 10px;font-size:13px}
+.enc-btn{flex:1 1 240px;border-color:var(--accent);color:var(--accent)}
+.cb-roundrow{align-items:center;margin-top:10px}
+.field-l{font-size:15px;letter-spacing:.12em;color:var(--dim)}
+.big-out{font-size:28px;color:var(--accent);margin:0 8px}
+.ck-ctl{display:flex;align-items:center;gap:6px;border:1px solid var(--line);padding:6px}
+.ck-ctl output{min-width:44px;text-align:center;color:var(--accent)}
+.urow{border:1px solid var(--line);border-left:6px solid var(--line-hi);padding:10px 12px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.urow.enemy{border-left-color:#ff6ad5}
+.urow.is-acted{opacity:.6}
+.urow.is-active{box-shadow:inset 0 0 0 2px var(--text)}
+.flink select{max-width:260px}
+.fd-box{border:1px solid var(--line);padding:10px 12px;margin-bottom:12px}
+.fd-box .hint{margin:8px 0 6px;font-size:16px}
+.fd-box .hint a{color:var(--accent)}
+.fd-links{display:flex;flex-wrap:wrap;gap:6px}
+.fd-link{font-size:13px;padding:3px 8px;border:1px solid var(--line);color:var(--dim)}
+.fd-link.party.ok{border-color:var(--line-hi);color:var(--line-hi)}
+.fd-link.enemy.ok{border-color:#ff5a4f;color:#ff8a82}
+.fd-link.miss{border-style:dashed}
+.flink.on .mini-k{color:var(--line-hi)}
+.urow.is-dead{opacity:.4}
+.urow-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.uname-b{font-size:18px;letter-spacing:.1em;min-width:120px;color:var(--text)}
+.uname{width:90px;font:inherit;font-size:18px;color:#ffd6f3;background:#000;border:2px solid var(--line);min-height:40px;padding:0 8px}
+.ucls{font-size:13px;letter-spacing:.1em;color:var(--dim);flex:1}
+.mini{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);padding:3px 6px}
+.mini-k{font-size:12px;letter-spacing:.1em;color:var(--dim);min-width:48px}
+.mini output{min-width:48px;text-align:center;color:var(--accent);font-size:16px}
+.mini button{width:40px;padding:0}
+.intel{width:100%;font:inherit;font-size:14px;color:#ffe3a3;background:#000;border:2px solid var(--line);min-height:40px;padding:0 10px}
+.conds-pick summary{font-size:13px;padding:4px 0;color:var(--dim)}
+button.cond.on{background:var(--accent);border-color:var(--accent);color:#000}
+button.ov.off{border-color:var(--alert);color:var(--alert)}
+.cb-add{margin-top:8px}
+.cb-add select{flex:1}
+.leet{display:flex;align-items:center;gap:6px;border:2px solid var(--line);padding:0 12px;min-height:52px;color:#ff6ad5;letter-spacing:.1em;cursor:pointer;white-space:nowrap}
+.leet input{width:20px;height:20px;accent-color:#ff6ad5}
+/* HOLD and Takeover */
+#hold.on{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700;animation:held 1.6s ease-in-out infinite}
+@keyframes held{50%{opacity:.6}}
+body.held .top{border-bottom-color:var(--accent)}
+.tk-form{margin:12px 0;align-items:center}
+.tk-form label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}
+.tk-form select{min-width:140px}
+.tk-in{display:block;width:100%;margin:8px 0;font:inherit;font-size:18px;color:var(--text);background:#000;border:2px solid var(--line);padding:12px}
+.tk-in[hidden],[data-tkfield][hidden]{display:none}
+.tk-go{margin-top:8px;align-items:center}
+.tk-num{width:80px;font:inherit;font-size:18px;color:var(--text);background:#000;border:2px solid var(--line);padding:8px}
+#tkFire{min-width:180px;font-weight:700}
+.leet.plain{color:var(--text)} .leet.plain input{accent-color:var(--accent)}
+.scan-row{margin-top:10px;flex-wrap:nowrap}
+.scan-row select{flex:1 1 50%;min-width:0}
+.scan-btn{flex:1 1 50%;min-width:0}
+
+/* Combat unit grid: one row per unit, like a spreadsheet.  Click a row, then use the action panel under it. */
+.ugrid-wrap{overflow-x:auto;margin-bottom:10px}
+.ugrid{width:100%;border-collapse:collapse;font-size:15px}
+.ugrid th{font-size:12px;letter-spacing:.12em;color:var(--dim);text-align:left;font-weight:400;padding:4px 8px;border-bottom:1px solid var(--line)}
+.ugrid td{padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer}
+.ugrid td.c-status{white-space:normal;min-width:120px;color:var(--accent)}
+.ugrid td.c-elev{text-align:center}
+.ugrid td.c-hp,.ugrid td.c-heat,.ugrid td.c-structure,.ugrid td.c-stress{text-align:right;font-variant-numeric:tabular-nums}
+.ugrid td.c-type{color:var(--dim);font-size:13px}
+.ugrid td.c-foundry{cursor:default}
+.ugrid tr.g-party td.c-name{color:var(--line-hi);font-weight:700}
+.ugrid tr.g-enemy td.c-name{color:#ff6a5f;font-weight:700}
+.ugrid tr.g-enemy:first-child td,.ugrid tr.g-party + tr.g-enemy td{border-top:2px solid var(--line-hi)}
+.ugrid tr:hover td{background:rgba(255,255,255,.04)}
+.ugrid tr.sel td{background:rgba(110,255,150,.14)}
+.ugrid tr.sel td.c-name{box-shadow:inset 4px 0 0 var(--accent)}
+.ugrid tr.is-acted td{opacity:.6}
+.ugrid tr.is-active td.c-turn{color:#000;background:var(--text);font-weight:700}
+.ugrid tr.is-dead td{opacity:.35;text-decoration:line-through}
+.ugrid tr.is-off td.c-name{font-style:italic}
+.ugrid .flink{border:0;padding:0}
+.ugrid .flink .mini-k{display:none}
+.ugrid .flink select{min-height:32px;font-size:13px;padding:0 6px;max-width:220px}
+.apanel{border:1px solid var(--accent);padding:10px 12px;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.apanel.none .row,.apanel.none .ap-enemy{display:none}
+.ap-who{font-size:18px;letter-spacing:.06em}
+.ap-who.party{color:var(--line-hi)} .ap-who.enemy{color:#ff6a5f}
+.ap-linked{margin:0;font-size:13px}
+.ap-enemy{display:flex;flex-direction:column;gap:8px}
+.ap-enemy[hidden]{display:none}
+.apanel button.cond.from-foundry{border-style:dashed}
+.ap-head .uname{width:280px;min-height:36px}
+.ap-k{font-size:12px;letter-spacing:.12em;color:var(--dim);min-width:96px}
+/* Mission map card */
+.mm-ctl-now{margin:4px 0 10px;font-size:15px;line-height:1.4;color:var(--accent);letter-spacing:.06em}
+.mm-ctl-go button{flex:1}
+.mm-ctl-tv{margin:10px 0}
+.mm-ctl-tv .screen-btn{flex:1 1 140px}
+.mm-ctl-pick{width:100%;margin-bottom:10px}
+/* MAX row: the GM's own max values.  Lit when it overrides the roster or Foundry. */
+.mini input.base-in{width:56px;text-align:center;font-size:16px;color:var(--accent);background:transparent;border:1px solid var(--line);padding:2px}
+.mini input.base-in.on{border-color:var(--line-hi);color:var(--line-hi)}
+.ugrid td.is-base{color:var(--line-hi)}
+/* Party names: lit when the GM's own name replaces the roster's or Foundry's. */
+.ap-head .ap-mech .uname{width:200px}
+.ap-head .uname.on{border-color:var(--line-hi)}
+/* The hidden attribute always hides, even on elements with their own display (like .mini). */
+[hidden]{display:none!important}
+/* TEMP HP stepper and grid column, in white */
+.mini.temp output{color:#fff}
+.ugrid td.c-temp{text-align:right;color:#fff}
+/* P (protocol) light: picker in the action panel and the grid column */
+.proto-pick button{width:auto;padding:0 8px}
+.proto-pick .p-green.on{background:#4cff7a;color:#000}
+.proto-pick .p-yellow.on{background:#ffd23f;color:#000}
+.proto-pick .p-red.on{background:#ff4a4a;color:#000}
+.ugrid td.c-proto{text-align:center;font-weight:700}
+.ugrid td.c-proto.green{color:#4cff7a} .ugrid td.c-proto.yellow{color:#ffd23f} .ugrid td.c-proto.red{color:#ff4a4a}

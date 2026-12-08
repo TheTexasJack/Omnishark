@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="omnishark-version" content="0.1.0">
+<title>OMNISHARK // GM control</title>
+<link rel="stylesheet" href="css/control.css?v=0.1.0">
+</head>
+<body>
+<header class="top">
+  <h1>OMNISHARK <span>GM control</span></h1>
+  <div class="link" id="link">TV: NOT SEEN</div>
+  <button type="button" id="hold" title="Black screen with R.O.C.K. in the corner.  Set things up, then RELEASE.">HOLD</button>
+  <button type="button" id="update" class="danger" hidden>UPDATE</button>
+  <button type="button" id="openTv" class="primary">OPEN TV WINDOW</button>
+</header>
+
+<div class="layout">
+<main>
+  <section class="card wide">
+    <h2>Combat HUD</h2>
+    <div class="fd-box">
+      <div class="row wrap">
+        <button type="button" id="cbConnect" class="primary">CONNECT TO FOUNDRY</button>
+        <button type="button" id="cbFoundry">FOUNDRY FEED</button>
+        <button type="button" id="cbWrite" title="ON: changes on this page for a linked unit (HP, heat, structure, stress, conditions, ACTED) are made in Foundry too.">WRITE TO FOUNDRY</button>
+      </div>
+      <p class="hint" id="cbFoundryStatus"></p>
+      <div class="fd-links" id="cbFoundryLinks"></div>
+    </div>
+    <div class="row wrap cb-roundrow">
+      <span class="field-l">ROUND <output id="cbRoundOut" class="big-out"></output></span>
+      <button type="button" id="cbRoundDown" class="sm">-</button>
+      <button type="button" id="cbNewRound" class="primary">NEW ROUND (clears ACTED)</button>
+      <button type="button" id="cbSys">SYS + SHIP LOG ON HUD</button>
+      <label class="leet plain" title="Spotter rank 2: LOCK ON also raises the enemy to LOCKED and stamps HP"><input type="checkbox" id="cbPano"> PANOPTICON ON LOCK ON</label>
+    </div>
+    <h3>Units</h3>
+    <div class="ugrid-wrap"><table class="ugrid">
+      <thead><tr id="cbGridHead"></tr></thead>
+      <tbody id="cbGrid"></tbody>
+    </table></div>
+    <div class="apanel" id="cbPanel"></div>
+    <h3>Clocks on the HUD</h3>
+    <div class="row wrap" id="cbClockCtl"></div>
+    <h3>Set up by hand</h3>
+    <div class="row wrap" id="cbEncs"></div>
+    <div class="row wrap cb-add">
+      <select id="cbAddRef"></select>
+      <button type="button" id="cbAdd">ADD ENEMY</button>
+    </div>
+    <div class="row wrap cb-add">
+      <select id="cbAddPartyRef"></select>
+      <button type="button" id="cbAddParty">ADD TO PARTY</button>
+    </div>
+  </section>
+
+  <section class="card wide">
+    <h2>NPC chatter</h2>
+    <div class="row wrap">
+      <button type="button" id="ambient">SHIP LOG: ON</button>
+      <button type="button" id="clearLog" class="danger">CLEAR LOG</button>
+    </div>
+    <form class="say" id="say" autocomplete="off">
+      <select id="sayWho"></select>
+      <input id="sayText" type="text" placeholder="Type a line, then Enter">
+      <button type="submit" class="primary">SEND</button>
+      <label class="leet"><input type="checkbox" id="leet"> L33T</label>
+      <button type="button" id="isolate" title="Show only this speaker on the TV.  Press again to show everyone.">ISOLATE</button>
+    </form>
+    <div class="row wrap ac-row">
+      <span class="mini-k">AUTO CHATTER</span>
+      <button type="button" data-acmode="ask" title="Lines from Foundry wait here.  You send them.">ASK</button>
+      <button type="button" data-acmode="auto" title="Lines from Foundry go straight to the TV.">AUTO</button>
+      <button type="button" data-acmode="off" title="No lines from Foundry.">OFF</button>
+      <span class="hint" id="acStatus"></span>
+    </div>
+    <div class="row wrap ac-pick" id="acPick">
+      <span class="mini-k">PICK A LINE</span>
+      <select id="acWho" title="Who speaks"></select>
+      <select id="acMoment" title="What just happened"></select>
+      <select id="acAbout" title="Who the line is about (the target)"></select>
+      <select id="acVoice" title="Voice: AUTO follows the speaker"></select>
+      <button type="button" class="primary" id="acGet">GET LINE</button>
+    </div>
+    <ul class="ac-queue" id="acQueue"></ul>
+    <div id="banks"></div>
+  </section>
+
+  <section class="card wide">
+    <h2>Takeover</h2>
+    <div class="row wrap" id="tkTypes"></div>
+    <div class="row wrap tk-form">
+      <select id="tkPreset" title="Fills the fields.  You can still edit them before FIRE."></select>
+      <label data-tkfield="who">SPEAKER <select id="tkWho"></select></label>
+      <label data-tkfield="tone">COLOR <select id="tkTone"></select></label>
+      <label data-tkfield="backdrop">BACKDROP <select id="tkBackdrop"></select></label>
+      <label data-tkfield="drift" class="leet plain"><input type="checkbox" id="tkDrift"> R.O.C.K. DRIFTS AWAY</label>
+    </div>
+    <input data-tkfield="head" id="tkHead" class="tk-in" type="text" placeholder="HEADLINE (or channel name for a transmission)">
+    <input data-tkfield="sub" id="tkSub" class="tk-in" type="text" placeholder="SUBLINE">
+    <textarea data-tkfield="line" id="tkLine" class="tk-in" rows="2" placeholder="The line"></textarea>
+    <div class="row wrap tk-go">
+      <label class="leet plain" title="Urgent: skip the R.O.C.K. wipe"><input type="checkbox" id="tkCut"> HARD CUT</label>
+      <label class="leet plain">AUTO-RETURN <input type="number" id="tkAuto" min="0" step="1" class="tk-num"> s (0 = off)</label>
+      <button type="button" id="tkFire" class="primary">FIRE</button>
+      <button type="button" id="tkReturn">RETURN</button>
+    </div>
+    <p class="hint" id="tkStatus"></p>
+  </section>
+
+  <section class="card">
+    <h2>Session</h2>
+    <p class="hint">Reset puts every screen, lock, counter, and clock back to the start of the session.</p>
+    <button type="button" id="reset" class="danger">RESET SESSION</button>
+  </section>
+</main>
+  <aside class="side">
+    <div class="card preview-card">
+      <details id="previewBox" open>
+        <summary>ON THE TV (preview)</summary>
+        <div class="preview-frame"><iframe id="preview" title="TV preview" tabindex="-1"></iframe></div>
+        <p class="hint">A silent copy of what the TV is showing right now.</p>
+      </details>
+    </div>
+    <section class="card">
+      <h2>Screen on the TV</h2>
+      <div class="row wrap" id="screens"></div>
+      <div class="row scan-row">
+        <select id="scanWorld" title="The world to scan.  Pick it, then press PLANETARY SCAN."></select>
+        <button type="button" id="scanGo" class="screen-btn scan-btn" data-screen="scan">PLANETARY SCAN</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mission map</h2>
+      <select id="mmMap" title="Which map.  Each campaign pack brings its own." hidden></select>
+      <div class="mm-ctl-now" id="mmCtlNow"></div>
+      <div class="row mm-ctl-go">
+        <button type="button" id="mmBack" title="Back one step">&lt; BACK</button>
+        <button type="button" id="mmNext" class="primary" title="The party reached the next step">ADVANCE &gt;</button>
+      </div>
+      <div class="row wrap mm-ctl-tv">
+        <button type="button" id="mmShow" class="screen-btn" data-screen="map" title="Put the mission map on the TV and keep it there">SHOW ON TV</button>
+        <label class="leet plain" title="ADVANCE or a jump puts the map on the TV for a few seconds, then goes back to what was up"><input type="checkbox" id="mmFlash"> FLASH ON ADVANCE</label>
+      </div>
+      <select id="mmCtlSteps" class="mm-ctl-pick" title="Jump to any step.  Players skip around, so any step works."></select>
+      <p class="hint">Pick a step to jump there.  Players skip around, so any step works.  Places always show on the TV.  A step marked SECRET shows ??? there until the party reaches it.</p>
+    </section>
+
+    <section class="card">
+      <h2>Mission brief</h2>
+      <div class="row wrap" id="briefs"></div>
+      <p class="hint">Picks the brief and puts it on the TV.</p>
+    </section>
+
+    <section class="card">
+      <h2>Idle screen</h2>
+      <label class="field">Location
+        <select id="location"></select>
+      </label>
+      <div class="field">EP-7 locks done
+        <div class="stepper"><button type="button" data-step="locksDone" data-by="-1">-</button><output id="locksDone"></output><button type="button" data-step="locksDone" data-by="1">+</button></div>
+      </div>
+      <div class="field">Work orders open
+        <div class="stepper"><button type="button" data-step="workOrders" data-by="-1">-</button><output id="workOrders"></output><button type="button" data-step="workOrders" data-by="1">+</button></div>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<footer class="foot">v<span id="ver"></span>.  Put the TV window on the TV, then press F or double-click it for full screen.</footer>
+
+<script src="js/config.js?v=0.1.0"></script>
+<script src="js/content.js?v=0.1.0"></script>
+<script src="js/roster.js?v=0.1.0"></script>
+<script src="js/combat.js?v=0.1.0"></script>
+<script src="js/worlds.js?v=0.1.0"></script>
+<script src="js/sync.js?v=0.1.0"></script>
+<script src="js/foundry-feed.js?v=0.1.0"></script>
+<script src="js/barks.js?v=0.1.0"></script>
+<script src="js/chatter-auto.js?v=0.1.0"></script>
+<script src="js/combat-control.js?v=0.1.0"></script>
+<script src="js/takeover-control.js?v=0.1.0"></script>
+<script src="js/missionmap-control.js?v=0.1.0"></script>
+<script src="js/control.js?v=0.1.0"></script>
+</body>
+</html>

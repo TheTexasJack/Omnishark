@@ -21,6 +21,7 @@
       locationId: C.locations[0].id,
       briefs: JSON.parse(JSON.stringify(C.briefs)),   // typed on the control page; js/content.js holds the starting set
       briefId: C.briefs[0].id,
+      idle: {},             // EDIT IDLE TEXT: typed words for the Idle screen, by key (blank = the js/content.js word)
       locksDone: 0,
       round: S.startRound,
       counters: counters,
@@ -35,6 +36,29 @@
       takeover: { id: 0, type: 'alert', head: '', sub: '', tone: 'amber', backdrop: 'none', who: 'MERC', line: '',
         drift: false, cut: true, auto: 0, until: 0, returnTo: 'idle' }
     };
+  }
+
+  // The Idle screen's words before anything is typed, by EDIT IDLE TEXT key.
+  function idleDefaults(s) {
+    var C = OMS.CONTENT, d = {
+      campaign: C.campaign, ship: C.ship, logoName: C.rock.name, logoSub: C.rock.status, logoLine: C.rock.lines[0],
+      locksTitle: C.locksTitle, lockPending: C.lockPending, lockDone: C.locks[0] ? C.locks[0].done : '',
+      cell1k: C.strip.location, cell2k: C.strip.coupler, cell3k: C.strip.rem.label, cell3v: C.strip.rem.value,
+      cell4k: C.strip.rhant.label, cell4v: C.strip.rhant.value, cell5k: C.strip.workOrders
+    };
+    C.locks.forEach(function (L, i) { d['lock' + (i + 1) + 'stage'] = L.stage; d['lock' + (i + 1) + 'name'] = L.name; d['lock' + (i + 1) + 'where'] = L.where; });
+    var loc = null, i;
+    for (i = 0; i < C.locations.length; i++) if (s && C.locations[i].id === s.locationId) loc = C.locations[i];
+    d.cell1v = (loc || C.locations[0]).label;
+    d.cell2v = C.coupler[Math.min(s ? s.locksDone : 0, C.coupler.length - 1)];
+    return d;
+  }
+  // One Idle word: what the GM typed, or the starting word.
+  function idleText(s, key) {
+    var t = s && s.idle && s.idle[key];
+    if (t != null && String(t).trim() !== '') return String(t);
+    var d = idleDefaults(s)[key];
+    return d == null ? '' : d;
   }
 
   // Fill in anything a newer version added, so an older save (or a setup file) still works.
@@ -65,6 +89,8 @@
     defaultState: defaultState,
     load: load,
     fill: fill,
+    idleDefaults: idleDefaults,
+    idleText: idleText,
 
     // Control side: publish the whole state.
     publish: function (state) {

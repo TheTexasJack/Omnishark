@@ -46,6 +46,26 @@
       workOrders: '<BLANK>'
     },
 
+    // EDIT IDLE TEXT on the control page: one box per Idle word.  A blank box shows the word set above.
+    idleEdit: [
+      { head: 'TOP BAR' },
+      ['campaign', 'Campaign (every screen)'], ['ship', 'Company (Idle top bar)'],
+      { head: 'UNDER THE LOGO' },
+      ['logoName', 'Big name'], ['logoSub', 'Second line'], ['logoLine', 'Third line'],
+      { head: 'OBJECTIVE TRACKER' },
+      ['locksTitle', 'Tracker title'],
+      ['lock1stage', 'Step 1 label'], ['lock1name', 'Step 1 name'], ['lock1where', 'Step 1 detail'],
+      ['lock2stage', 'Step 2 label'], ['lock2name', 'Step 2 name'], ['lock2where', 'Step 2 detail'],
+      ['lock3stage', 'Step 3 label'], ['lock3name', 'Step 3 name'], ['lock3where', 'Step 3 detail'],
+      ['lockPending', 'Not done yet word'], ['lockDone', 'Done word'],
+      { head: 'STATUS STRIP' },
+      ['cell1k', 'Box 1 label'], ['cell1v', 'Box 1 value'],
+      ['cell2k', 'Box 2 label'], ['cell2v', 'Box 2 value'],
+      ['cell3k', 'Box 3 label'], ['cell3v', 'Box 3 value'],
+      ['cell4k', 'Box 4 label'], ['cell4v', 'Box 4 value'],
+      ['cell5k', 'Counter label']
+    ],
+
     rock: {
       name: 'LANDSHARKS',
       status: 'MIRRORSMOKE',

@@ -113,6 +113,36 @@
     $('location').appendChild(o);
   });
   $('location').addEventListener('change', function () { state.locationId = this.value; commit(); });
+  if (C.locations.length < 2) $('locationPick').hidden = true;   // one location: type it in EDIT IDLE TEXT instead
+
+  // ---------- EDIT IDLE TEXT: one box per Idle word ----------
+  var idleInputs = {};
+  C.idleEdit.forEach(function (f) {
+    if (!Array.isArray(f)) { var h = document.createElement('h3'); h.textContent = f.head; $('idleFields').appendChild(h); return; }
+    var lab = document.createElement('label'), inp = document.createElement('input');
+    lab.className = 'field';
+    lab.textContent = f[1] + ' ';
+    inp.type = 'text';
+    inp.id = 'ie-' + f[0];
+    inp.addEventListener('change', function () {
+      if (!state.idle) state.idle = {};
+      var v = inp.value.trim();
+      if (v) state.idle[f[0]] = v; else delete state.idle[f[0]];
+      commit();
+    });
+    lab.appendChild(inp);
+    $('idleFields').appendChild(lab);
+    idleInputs[f[0]] = inp;
+  });
+  function drawIdleEdit() {
+    var d = OMS.sync.idleDefaults(state), typed = state.idle || {};
+    Object.keys(idleInputs).forEach(function (k) {
+      var inp = idleInputs[k];
+      inp.placeholder = d[k] || '';
+      if (document.activeElement !== inp) inp.value = typed[k] || '';
+    });
+    $('counterLabel').textContent = OMS.sync.idleText(state, 'cell5k');
+  }
 
   var steppers = {
     locksDone: function (by) { state.locksDone = clamp(state.locksDone + by, 0, S.locksTotal); },
@@ -131,9 +161,10 @@
   $('reset').addEventListener('click', function () {
     if (!window.confirm('Reset the whole session on the TV?')) return;
     var seq = state.seq;
-    var kept = state.briefs;   // briefs are prep work: they survive a reset
+    var kept = state.briefs, keptIdle = state.idle;   // briefs and Idle words are prep work: they survive a reset
     state = OMS.sync.defaultState();
     state.seq = seq;
+    if (keptIdle) state.idle = keptIdle;
     if (kept && kept.length) { state.briefs = kept; state.briefId = kept[0].id; }
     commit();
     scheduleAmbient();
@@ -327,6 +358,7 @@
       b.classList.toggle('on', state.screen === 'brief' && b.getAttribute('data-brief') === state.briefId);
     });
     $('location').value = state.locationId;
+    drawIdleEdit();
     $('locksDone').textContent = state.locksDone + ' / ' + S.locksTotal;
     $('workOrders').textContent = state.counters.workOrders;
     $('ambient').textContent = 'SHIP LOG: ' + (state.chatter.ambient ? 'ON' : 'PAUSED');

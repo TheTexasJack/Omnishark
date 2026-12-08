@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="omnishark-version" content="0.4.3">
+<meta name="omnishark-version" content="0.4.4">
 <title>OMNISHARK // GM control</title>
-<link rel="stylesheet" href="css/control.css?v=0.4.3">
+<link rel="stylesheet" href="css/control.css?v=0.4.4">
 </head>
 <body>
 <header class="top">
@@ -112,7 +112,7 @@
 
   <section class="card">
     <h2>Session</h2>
-    <p class="hint">Reset puts every screen, lock, counter, and clock back to the start of the session.  Briefs stay.</p>
+    <p class="hint">Reset puts every screen, lock, counter, and clock back to the start of the session.  Briefs and Idle words stay.</p>
     <button type="button" id="reset" class="danger">RESET SESSION</button>
     <div class="row wrap setup-row">
       <button type="button" id="setupSave" title="Download everything on this GM control as one file">SAVE SETUP TO FILE</button>
@@ -181,33 +181,38 @@
 
     <section class="card">
       <h2>Idle screen</h2>
-      <label class="field">Location
+      <label class="field" id="locationPick">Location
         <select id="location"></select>
       </label>
       <div class="field">&lt;BLANK&gt; steps done
         <div class="stepper"><button type="button" data-step="locksDone" data-by="-1">-</button><output id="locksDone"></output><button type="button" data-step="locksDone" data-by="1">+</button></div>
       </div>
-      <div class="field">Work orders open
+      <div class="field"><span id="counterLabel">Work orders open</span>
         <div class="stepper"><button type="button" data-step="workOrders" data-by="-1">-</button><output id="workOrders"></output><button type="button" data-step="workOrders" data-by="1">+</button></div>
       </div>
+      <details class="brief-edit" id="idleEdit">
+        <summary>EDIT IDLE TEXT</summary>
+        <p class="hint">Type any word on the Idle screen.  The TV updates when you leave a box.  Clear a box to get the starting word back.  RESET SESSION keeps these, and SAVE SETUP TO FILE saves them.</p>
+        <div id="idleFields"></div>
+      </details>
     </section>
   </aside>
 </div>
 
 <footer class="foot">v<span id="ver"></span>.  Put the TV window on the TV, then press F or double-click it for full screen.</footer>
 
-<script src="js/config.js?v=0.4.3"></script>
-<script src="js/content.js?v=0.4.3"></script>
-<script src="js/roster.js?v=0.4.3"></script>
-<script src="js/combat.js?v=0.4.3"></script>
-<script src="js/worlds.js?v=0.4.3"></script>
-<script src="js/sync.js?v=0.4.3"></script>
-<script src="js/foundry-feed.js?v=0.4.3"></script>
-<script src="js/barks.js?v=0.4.3"></script>
-<script src="js/chatter-auto.js?v=0.4.3"></script>
-<script src="js/combat-control.js?v=0.4.3"></script>
-<script src="js/takeover-control.js?v=0.4.3"></script>
-<script src="js/missionmap-control.js?v=0.4.3"></script>
-<script src="js/control.js?v=0.4.3"></script>
+<script src="js/config.js?v=0.4.4"></script>
+<script src="js/content.js?v=0.4.4"></script>
+<script src="js/roster.js?v=0.4.4"></script>
+<script src="js/combat.js?v=0.4.4"></script>
+<script src="js/worlds.js?v=0.4.4"></script>
+<script src="js/sync.js?v=0.4.4"></script>
+<script src="js/foundry-feed.js?v=0.4.4"></script>
+<script src="js/barks.js?v=0.4.4"></script>
+<script src="js/chatter-auto.js?v=0.4.4"></script>
+<script src="js/combat-control.js?v=0.4.4"></script>
+<script src="js/takeover-control.js?v=0.4.4"></script>
+<script src="js/missionmap-control.js?v=0.4.4"></script>
+<script src="js/control.js?v=0.4.4"></script>
 </body>
 </html>

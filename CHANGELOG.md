@@ -2,6 +2,11 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.4.4 (2026-12-08)
+
+- New: EDIT IDLE TEXT on the Idle screen card.  One box per Idle word: campaign, company, the three lines under the logo, the tracker title, each step's label, name, and detail, the not-done and done words, the four strip boxes, and the counter label.  A blank box shows the starting word.  Kept by RESET SESSION and saved by SAVE SETUP TO FILE (`state.idle`).
+- Changed: the one-item Location dropdown is hidden.  Strip box 1 holds the location now.
+
 ## v0.4.3 (2026-12-08)
 
 - Changed: the ship log is now the Mirrorsmoke company log (MIRRORSMOKE OPS): MSMC Detachment 709, payroll, invoices, greyspace contracts, the enlistment fee, quarterly reports, the casualty board, and Dawnline Shore patrols.  Crew chatter drifts in with it.

@@ -39,15 +39,9 @@
 
   // ---------- Idle: static text ----------
   $('idleTitle').textContent = C.title;
-  $('idleCampaign').textContent = C.campaign;
-  $('idleShip').textContent = C.ship;
-  $('rockName').textContent = C.rock.name;
-  $('rockStatus').textContent = C.rock.status;
-  $('locksTitle').textContent = C.locksTitle;
   // Shared top bar on the other screens
   function fillAll(sel, text) { var l = document.querySelectorAll(sel); for (var i = 0; i < l.length; i++) l[i].textContent = text; }
   fillAll('.js-title', C.title);
-  fillAll('.js-campaign', C.campaign);
   $('scanTag').textContent = C.scan.tag;
 
   function tickClock() {
@@ -59,27 +53,32 @@
   tickClock();
   setInterval(tickClock, CFG.idle.clockTickMs);
 
-  var rockIdx = 0;
-  function nextRockLine() {
-    $('rockLine').textContent = C.rock.lines[rockIdx % C.rock.lines.length];
-    rockIdx++;
+  // Idle words: typed in EDIT IDLE TEXT on the control page, or the js/content.js words.
+  function drawIdleText(s) {
+    var T = function (k) { return OMS.sync.idleText(s, k); };
+    $('idleCampaign').textContent = T('campaign');
+    fillAll('.js-campaign', T('campaign'));
+    $('idleShip').textContent = T('ship');
+    $('rockName').textContent = T('logoName');
+    $('rockStatus').textContent = T('logoSub');
+    $('rockLine').textContent = T('logoLine');
+    $('locksTitle').textContent = T('locksTitle');
   }
-  nextRockLine();
-  setInterval(nextRockLine, CFG.idle.rockLineSeconds * 1000);
 
   // ---------- Idle: state-driven parts ----------
   function drawLocks(s) {
     var ol = $('locks');
     ol.textContent = '';
+    var T = function (k) { return OMS.sync.idleText(s, k); };
     C.locks.forEach(function (L, i) {
-      var done = i < s.locksDone;
+      var done = i < s.locksDone, n = 'lock' + (i + 1);
       var li = el('li', 'lock' + (done ? ' done' : ''));
       li.appendChild(el('div', 'lamp'));
       var txt = el('div', 'lock-txt');
-      txt.appendChild(el('div', 'lock-stage', L.stage));
-      txt.appendChild(el('div', 'lock-name', L.name));
-      txt.appendChild(el('div', 'lock-where', L.where));
-      txt.appendChild(el('div', 'lock-state', done ? L.done : C.lockPending));
+      txt.appendChild(el('div', 'lock-stage', T(n + 'stage')));
+      txt.appendChild(el('div', 'lock-name', T(n + 'name')));
+      txt.appendChild(el('div', 'lock-where', T(n + 'where')));
+      txt.appendChild(el('div', 'lock-state', done ? T('lockDone') : T('lockPending')));
       li.appendChild(txt);
       ol.appendChild(li);
     });
@@ -93,14 +92,13 @@
   }
 
   function drawStrip(s) {
-    var strip = $('strip'), loc = byId(C.locations, s.locationId) || C.locations[0];
-    var coupler = C.coupler[Math.min(s.locksDone, C.coupler.length - 1)];
+    var strip = $('strip'), T = function (k) { return OMS.sync.idleText(s, k); };
     strip.textContent = '';
-    strip.appendChild(cell(C.strip.location, loc.label));
-    strip.appendChild(cell(C.strip.coupler, coupler, s.locksDone ? 'ok' : 'warn'));
-    strip.appendChild(cell(C.strip.rem.label, C.strip.rem.value, 'flicker'));
-    strip.appendChild(cell(C.strip.rhant.label, C.strip.rhant.value, 'flicker'));
-    strip.appendChild(cell(C.strip.workOrders, String(s.counters.workOrders), 'big'));
+    strip.appendChild(cell(T('cell1k'), T('cell1v')));
+    strip.appendChild(cell(T('cell2k'), T('cell2v'), s.locksDone ? 'ok' : 'warn'));
+    strip.appendChild(cell(T('cell3k'), T('cell3v'), 'flicker'));
+    strip.appendChild(cell(T('cell4k'), T('cell4v'), 'flicker'));
+    strip.appendChild(cell(T('cell5k'), String(s.counters.workOrders), 'big'));
   }
 
 
@@ -245,6 +243,7 @@
 
   function render(s) {
     state = s;
+    drawIdleText(s);
     drawLocks(s);
     drawStrip(s);
     drawRail(s);

@@ -76,8 +76,7 @@
     var f = factionOf(c);
     if (!f) return null;
     if (ai && f !== 'horror' && chance(CFG.aiShare)) return { v: 'ai', as: ai.name, me: ai.name };
-    if (f === 'pirate') return { v: f, as: me + ' ☠', me: me };
-    if (f === 'merc') return { v: f, as: 'MERC // ' + me, me: me };
+    if (f === 'pirate' || f === 'merc') return { v: f, as: me, me: me };
     if (f === 'horror') return { v: f, as: me, me: me };
     return { v: f, as: null, me: me };
   }
@@ -290,8 +289,7 @@
     if (!u) return null;
     var v = voice || cardVoice(u), me = u.label;
     if (v === 'ai') { var ai = cardAi(u) || (u.label + ' // COMP/CON'); return { v: 'ai', as: ai, me: ai }; }
-    if (v === 'pirate') return { v: v, as: me + ' ☠', me: me };
-    if (v === 'merc') return { v: v, as: 'MERC // ' + me, me: me };
+    if (v === 'pirate' || v === 'merc') return { v: v, as: me, me: me };
     if (v === 'horror') return { v: v, as: me, me: me };
     if (v === 'tac') return { v: v, as: null, me: 'TACNET' };
     return { v: v, as: null, me: me };

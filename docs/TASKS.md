@@ -4,7 +4,12 @@ One step at a time.  Nathan approves each before the next starts.
 
 1. **Clean snapshot.**  Done in v0.1.0.
 2. **Text scrub.**  Done in v0.2.0.
-3. **Shark identity.**  The shark logo in every R.O.C.K. slot, and shark wording on HOLD, loading, wipes, and idle.
-4. **Skin.**  Teal and cyan with red accents, from Jarrett's poster.
-5. **Hand entry.**  Lancers already work (NEW LANCER (BLANK), names, MAX).  Still needed: a blank enemy with every stat typed in, and a brief editor on the control page.
-6. **First release** for Jarrett, with a Discord release note.
+3. **Hand entry for players and enemies.**  Done in v0.3.0 (STAT BLOCK for enemies; Lancers were already covered).  Faction names blanked.
+4. **Brief editor** on the control page, so briefs are typed by hand.
+5. **Shark identity.**  The shark logo in every R.O.C.K. slot, and shark wording on HOLD, loading, wipes, and idle.
+6. **Skin.**  Teal and cyan with red accents, from Jarrett's poster.
+7. **First release** for Jarrett, with a Discord release note.
+
+## Later
+
+- **Factions by hand.**  Jarrett types in his own factions (name, card colour, chatter voice) instead of the three `<BLANK>` voices (Nathan, 2026-12-08).

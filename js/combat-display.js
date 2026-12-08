@@ -107,7 +107,7 @@
     var D = K.enemyData(u);
     var c = el('div', 'ec ' + D.faction + (u.acted ? ' acted' : '') + (u.destroyed ? ' destroyed' : '') + (u.active && !u.destroyed ? ' active' : ''));
     var top = el('div', 'ec-top');
-    top.appendChild(el('b', null, u.label + (D.faction === 'pirate' ? ' ☠' : '')));
+    top.appendChild(el('b', null, u.label));
     top.appendChild(el('span', 'lvl lvl' + u.reveal, u.destroyed ? L.destroyed : C.combat.levels[u.reveal]));
     if (u.active && !u.destroyed) top.appendChild(el('span', 'turn', L.active));
     c.appendChild(top);

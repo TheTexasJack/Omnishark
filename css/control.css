@@ -167,6 +167,11 @@ body.held .top{border-bottom-color:var(--accent)}
 /* MAX row: the GM's own max values.  Lit when it overrides the roster or Foundry. */
 .mini input.base-in{width:56px;text-align:center;font-size:16px;color:var(--accent);background:transparent;border:1px solid var(--line);padding:2px}
 .mini input.base-in.on{border-color:var(--line-hi);color:var(--line-hi)}
+.stat-block .row{margin:6px 0}
+.mini input.sb-text{width:170px;font:inherit;font-size:16px;color:var(--text);background:transparent;border:1px solid var(--line);padding:2px 6px}
+.mini.sb-wide{flex:1 1 100%}
+.mini.sb-wide input.sb-text{flex:1;width:auto;min-width:300px}
+.mini input.sb-in.on{border-color:var(--line-hi);color:var(--line-hi)}
 .ugrid td.is-base{color:var(--line-hi)}
 /* Party names: lit when the GM's own name replaces the roster's or Foundry's. */
 .ap-head .ap-mech .uname{width:200px}

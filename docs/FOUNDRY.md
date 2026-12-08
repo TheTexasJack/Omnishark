@@ -96,7 +96,7 @@ A linked card takes from Foundry: HP, heat, structure, stress, their maximums (u
 
 The **WRITE TO FOUNDRY** button sits next to FOUNDRY FEED (ON by default).  While it's ON, these changes on a linked unit are made in Foundry too: HP, heat, structure, and stress (the +/- buttons), TEMP HP (the sheet's overshield, v0.29.0), conditions (including LOCK ON), and ACTED (sets the combatant's activations to 0, or back to full).  The grid shows the change at once, and Foundry's next snapshot agrees.  Foundry shows its usual floating numbers on the token.
 
-OMNISHARK-only things never go to Foundry: reveal level, PANOPTICON, LIVE, RE-STAMP, intel, rename (callsign and mech), AI name, MAX, ARMOR, elevation (EL), the P light, field overrides, the <BLANK> toggle, DESTROYED, and HIDE FROM TV.  Deployables added with ADD TO PARTY live only in OMNISHARK too.
+OMNISHARK-only things never go to Foundry: reveal level, PANOPTICON, LIVE, RE-STAMP, intel, rename (callsign and mech), AI name, MAX, ARMOR, elevation (EL), the P light, field overrides, the STAT BLOCK, the <BLANK> toggle, DESTROYED, and HIDE FROM TV.  Deployables added with ADD TO PARTY live only in OMNISHARK too.
 
 Turn it OFF and Foundry is the only source again: a number you change on the control page is put back by Foundry within a few seconds.  To run one card by hand, set its picker to NONE.
 

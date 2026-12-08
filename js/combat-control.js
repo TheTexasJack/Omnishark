@@ -207,6 +207,99 @@
 
   function act(fn) { return function () { var u = selected(); if (!u) return; fn(u); api.commit(); }; }
 
+  // STAT BLOCK: everything on the enemy's TV card that MAX and ARMOR don't cover, typed by hand.
+  // Kept on the card (OMNISHARK only, never sent to Foundry).  A cleared box goes back to the roster or Foundry.
+  function buildStatBlock(parent) {
+    var E = CFG.combat, d = el('details', 'conds-pick stat-block');
+    d.open = true;
+    d.appendChild(el('summary', null, 'STAT BLOCK'));
+    P.sb = {};
+    function textBox(part, label, wide, ph) {
+      var w = el('span', 'mini' + (wide ? ' sb-wide' : '')), inp = el('input', 'sb-in sb-text');
+      w.appendChild(el('span', 'mini-k', label));
+      inp.type = 'text';
+      inp.placeholder = ph || '';
+      inp.addEventListener('change', act(function (u) {
+        var v = inp.value.trim();
+        if (part === 'weapons' || part === 'systems') {
+          var list = v.split(/\s*(?:,|\/\/)\s*/).filter(function (x) { return x; });
+          K.setStat(u, part, list.length ? list : null);
+        } else K.setStat(u, part, v ? v.toUpperCase() : null);
+      }));
+      w.appendChild(inp);
+      P.sb[part] = inp;
+      return w;
+    }
+    function numBox(part, label, lo, hi) {
+      var w = el('span', 'mini'), inp = el('input', 'base-in sb-in');
+      w.appendChild(el('span', 'mini-k', label));
+      inp.type = 'number';
+      inp.min = String(lo);
+      inp.max = String(hi);
+      inp.addEventListener('change', act(function (u) {
+        if (inp.value.trim() === '') { K.setStat(u, part, null); return; }
+        K.setStat(u, part, clamp(Math.round(Number(inp.value) || 0), lo, hi));
+      }));
+      w.appendChild(inp);
+      P.sb[part] = inp;
+      return w;
+    }
+    var r1 = el('div', 'row wrap');
+    r1.appendChild(textBox('cls', 'CLASS', false, 'ASSAULT'));
+    r1.appendChild(textBox('template', 'TEMPLATE', false, 'VETERAN'));
+    d.appendChild(r1);
+    var r2 = el('div', 'row wrap');
+    [['evasion', 'EVA'], ['edef', 'E-DEF'], ['speed', 'SPEED'], ['sensors', 'SENSOR'], ['save', 'SAVE']].forEach(function (x) {
+      r2.appendChild(numBox(x[0], x[1], 0, E.statMax));
+    });
+    d.appendChild(r2);
+    var r3 = el('div', 'row wrap');
+    P.sbSkills = [];
+    ['HULL', 'AGI', 'SYS', 'ENG'].forEach(function (label, i) {
+      var w = el('span', 'mini'), inp = el('input', 'base-in sb-in');
+      w.appendChild(el('span', 'mini-k', label));
+      inp.type = 'number';
+      inp.min = String(E.skillMin);
+      inp.max = String(E.skillMax);
+      inp.addEventListener('change', act(function (u) {
+        var cur = K.enemyData(u).skills.slice();
+        cur[i] = clamp(Math.round(Number(inp.value) || 0), E.skillMin, E.skillMax);
+        K.setStat(u, 'skills', cur);
+      }));
+      w.appendChild(inp);
+      P.sbSkills.push(inp);
+      r3.appendChild(w);
+    });
+    d.appendChild(r3);
+    var r4 = el('div', 'row wrap');
+    r4.appendChild(textBox('weapons', 'WEAPONS', true, 'Heavy Rifle, Combat Knife'));
+    d.appendChild(r4);
+    var r5 = el('div', 'row wrap');
+    r5.appendChild(textBox('systems', 'SYSTEMS', true, 'Hunker Down, Deadly'));
+    d.appendChild(r5);
+    var r6 = el('div', 'row wrap');
+    r6.appendChild(btn('RESET STAT BLOCK', 'sm', act(function (u) { delete u.sb; })));
+    r6.appendChild(el('span', 'hint', 'Type and press Enter.  A lit box is your own value.  Commas split weapons and systems.  Never sent to Foundry.'));
+    d.appendChild(r6);
+    parent.appendChild(d);
+  }
+
+  function drawStatBlock(u) {
+    var D = K.enemyData(u);
+    Object.keys(P.sb).forEach(function (part) {
+      var inp = P.sb[part], v;
+      if (part === 'cls' || part === 'template') v = D[part] || '';
+      else if (part === 'weapons' || part === 'systems') v = (D[part] || []).join(', ');
+      else v = D.stats[part];
+      if (document.activeElement !== inp) inp.value = v === undefined || v === null ? '' : v;
+      inp.classList.toggle('on', K.isStatSet(u, part));
+    });
+    P.sbSkills.forEach(function (inp, i) {
+      if (document.activeElement !== inp) inp.value = D.skills[i] === undefined ? 0 : D.skills[i];
+      inp.classList.toggle('on', K.isStatSet(u, 'skills'));
+    });
+  }
+
   function buildPanel() {
     var box = $('cbPanel');
     var head = el('div', 'row wrap ap-head');
@@ -411,6 +504,7 @@
     P.hide = btn('HIDE FROM TV', 'sm', act(function (u) { u.hidden = !u.hidden; }));
     r3.appendChild(P.hide);
     P.enemy.appendChild(r3);
+    buildStatBlock(P.enemy);
     P.intel = el('input', 'intel');
     P.intel.type = 'text';
     P.intel.placeholder = 'INTEL: one revealed secret (pilot, mission, cargo).  Enter to send.';
@@ -506,6 +600,7 @@
     P.dead.classList.toggle('on', !!u.destroyed);
     P.hide.classList.toggle('on', !!u.hidden);
     if (document.activeElement !== P.intel) P.intel.value = u.intel || '';
+    drawStatBlock(u);
     K.fields().forEach(function (f) {
       var o = u.ov[f.k];
       P.ov[f.k].textContent = f.label + (o === 'show' ? ': SHOW' : o === 'hide' ? ': HIDE' : '');

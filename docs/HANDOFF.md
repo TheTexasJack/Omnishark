@@ -1,6 +1,6 @@
 # Handoff
 
-*Updated 8 December 2026, v0.2.0.*
+*Updated 8 December 2026, v0.3.0.*
 
 ## Where things stand
 
@@ -8,7 +8,8 @@
 - Gone for good: Adventure idler, BOOTY OR BUST!, galaxy map, REMNANT scan atlas and maps, R.O.C.K. art, REM and RHANT icons, Blinkspace pulse.
 - The shark logo (cut from Jarrett's poster, `assets/shark-logo.png`) stands in R.O.C.K.'s image slots.  It is soft when blown up.  A clean PNG with transparency, or an SVG, from Jarrett would fix that.
 - v0.2.0 scrubbed the old campaign's text.  `<BLANK>` marks words to write, `<GLITCH>` marks the old NHP voice.  The roster ships empty apart from one blank enemy.
-- R.O.C.K. is still named on the HOLD and HARD CUT tooltips, the Blackout DRIFTS AWAY box, and in code comments.  That is step 3.
+- v0.3.0: enemies are fully typed by hand (STAT BLOCK in the action panel, kept in `u.sb`, merged in `OMS.combat.enemyData`).  Faction names are `<BLANK>`.
+- R.O.C.K. is still named on the HOLD and HARD CUT tooltips, the Blackout DRIFTS AWAY box, and in code comments.  That is the shark identity step.
 
 ## How to run it
 

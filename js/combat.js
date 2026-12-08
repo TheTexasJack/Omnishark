@@ -72,7 +72,33 @@
     // Tier shown for an enemy: Foundry's tier marker (or the GM's T# button) wins over the stat block.
     tier: function (u) { return u.ftier || this.enemyData(u).tier; },
 
-    enemyData: function (u) { return R.enemies[u.ref] || u.data || UNKNOWN; },
+    // The GM's own stat block edits (u.sb, typed on the control page) sit on top of the roster or Foundry block.
+    enemyData: function (u) {
+      var b = R.enemies[u.ref] || u.data || UNKNOWN, o = u.sb;
+      if (!o) return b;
+      return { cls: o.cls || b.cls, template: o.template || b.template, tier: b.tier, size: b.size, faction: b.faction,
+        stats: Object.assign({}, b.stats, o.stats || {}), skills: o.skills || b.skills,
+        weapons: o.weapons || b.weapons || [], systems: o.systems || b.systems || [] };
+    },
+
+    // Set (or clear, with null) one of the GM's stat block edits.  part: cls, template, skills, weapons, systems,
+    // or a stat name (evasion, edef, speed, sensors, save).
+    setStat: function (u, part, v) {
+      var stat = ['cls', 'template', 'skills', 'weapons', 'systems'].indexOf(part) === -1;
+      u.sb = u.sb || {};
+      if (stat) {
+        u.sb.stats = u.sb.stats || {};
+        if (v === null) delete u.sb.stats[part]; else u.sb.stats[part] = v;
+        if (!Object.keys(u.sb.stats).length) delete u.sb.stats;
+      } else if (v === null) delete u.sb[part];
+      else u.sb[part] = v;
+      if (!Object.keys(u.sb).length) delete u.sb;
+    },
+    isStatSet: function (u, part) {
+      var o = u.sb;
+      if (!o) return false;
+      return part in o || !!(o.stats && part in o.stats);
+    },
 
     // Max values for a card.  The GM's own max (u.base, set on the control page) wins, then Foundry's numbers
     // when the unit is linked (js/foundry-feed.js), then the roster.

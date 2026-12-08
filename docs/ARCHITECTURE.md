@@ -99,7 +99,7 @@ All positions are pixels on the art, measured from its top-left corner.  Place n
 ## Chatter and sound
 
 - The chatter log lives in the state, capped at `chatter.maxLines`.  The control page adds lines.  The quiet ship-log trickle runs on the control page, so it stops when that page is closed.  Trickle lines carry `amb: true`.  On the Combat HUD those and SYS lines are hidden until the GM presses SYS + SHIP LOG ON HUD.
-- Auto chatter lines carry `as`, the name tag shown instead of the speaker's (P2, MERC // P3, TESSA).  `state.chatter.mode` holds ASK, AUTO, or OFF, and `state.ai` holds the GM's AI settings per Foundry unit key.
+- Auto chatter lines carry `as`, the name tag shown instead of the speaker's (P2, TESSA).  `state.chatter.mode` holds ASK, AUTO, or OFF, and `state.ai` holds the GM's AI settings per Foundry unit key.
 - Sound plays from the TV window.  Browsers block sound until someone clicks or presses a key in that window.  Pressing F for full screen does it.  The TV tells the control page whether sound is unlocked, and the control page shows it under the chatter buttons.
 
 ## Rules of thumb

@@ -75,7 +75,7 @@ for (const [k, e] of Object.entries(RO.enemies || {})) {
     { id: 'mako', foundry: ['BRUISER', 'MAKO'], ai: 'TESSA', callsign: 'MAKO', frame: 'BRUISER // GOBLIN', hp: 7, heatcap: 4, structure: 4, stress: 4 },
     { id: 'reef', foundry: ['REEF'], callsign: 'REEF', frame: 'REEF // EVEREST', hp: 10, heatcap: 6, structure: 4, stress: 4 }
   ];
-  RO.enemies = {
+  RO.enemies = { blank: RO.enemies.blank,
     assault: { cls: 'ASSAULT', template: 'PIRATE', tier: 2, size: 1, faction: 'pirate', stats: st(18, 1, 10, 9, 4, 8, 12, 8), skills: [2, 2, 2, 2], weapons: ['Heavy Assault Rifle'], systems: ['Deadly'] },
     mirage: { cls: 'MIRAGE', template: 'PIRATE', tier: 2, size: 0.5, faction: 'pirate', stats: st(12, 0, 12, 15, 6, 15, 14, 6), skills: [-2, 2, 3, 2], weapons: [], systems: ['Dataveil'] },
     seeder1: { cls: 'SEEDER', foundry: ['SEEDER T1', 'SEEDER TYPE 1'], template: 'PIRATE', tier: 2, size: 1, faction: 'pirate', stats: st(14, 2, 8, 10, 4, 15, 15, 10), skills: [1, 0, 3, 0], weapons: ['Grav Grenade Launcher'], systems: ['Lay Mines'] },
@@ -123,6 +123,25 @@ try {
     check(!u.cond.includes('LOCK ON') && u.reveal >= 1, `CONSUME LOCK ON keeps the reveal in ${enc.id}`);
   }
 } catch (e) { check(false, `combat helpers failed: ${e.message}`); }
+try {
+  // STAT BLOCK: hand-typed enemy stats sit on top of the stat block, and clear back to it.
+  const cb = OMS.combat.defaultCombat();
+  OMS.combat.addEnemy(cb, 'blank', 'P1');
+  const u = cb.units[cb.units.length - 1];
+  const K = OMS.combat;
+  check(K.enemyData(u).cls === '<BLANK>', 'stat block: a new blank enemy starts as <BLANK>');
+  K.setStat(u, 'cls', 'BERSERKER'); K.setStat(u, 'template', 'VETERAN'); K.setStat(u, 'evasion', 12);
+  K.setStat(u, 'skills', [3, 1, 0, -1]); K.setStat(u, 'weapons', ['Axe', 'Shotgun']);
+  const D = K.enemyData(u);
+  check(D.cls === 'BERSERKER' && D.template === 'VETERAN' && D.stats.evasion === 12 && D.stats.edef === RO.enemies.blank.stats.edef, 'stat block: typed values win, the rest comes from the roster');
+  check(K.value(u, { k: 'skills' }).text === '+3 +1 0 -1' && K.value(u, { k: 'weapons' }).text === 'Axe  //  Shotgun', 'stat block: skills and weapons show on the TV');
+  check(K.isStatSet(u, 'evasion') && K.isStatSet(u, 'cls') && !K.isStatSet(u, 'speed'), 'stat block: knows which values are typed');
+  K.setStat(u, 'evasion', null);
+  check(K.enemyData(u).stats.evasion === RO.enemies.blank.stats.evasion && !K.isStatSet(u, 'evasion'), 'stat block: a cleared value goes back to the roster');
+  for (const part of ['cls', 'template', 'skills', 'weapons']) K.setStat(u, part, null);
+  check(!('sb' in u), 'stat block: clearing everything leaves no edits behind');
+  check(CFG.combat.statMax > 0 && CFG.combat.skillMin < 0 && CFG.combat.skillMax > 0, 'stat block limits set in config');
+} catch (e) { check(false, `stat block failed: ${e.message}`); }
 
 // ---------- Takeovers ----------
 const tkTypes = (C.takeoverTypes || []).map((t) => t.id);
@@ -234,7 +253,7 @@ try {
   let ev = T.detect(ix(a), ix(b));
   check(ev.length === 1 && ev[0].t === 'bigHit', 'auto chatter: 4 of 13 HP is a big hit');
   let sp = T.speak(ev[0], ix(b));
-  check(sp && (sp.who === 'PIRATE' && sp.as === 'P1 ☠' || sp.who === 'GLITCH'), 'auto chatter: a pirate speaks under its board name');
+  check(sp && (sp.who === 'PIRATE' && sp.as === 'P1' || sp.who === 'GLITCH'), 'auto chatter: a pirate speaks under its board name');
   // Burn on Mako: Mako's COMP/CON (TESSA, from the roster) speaks.
   b = [mako(), sc(), seeder()]; b[0].statuses = ['burn'];
   ev = T.detect(ix(a), ix(b));

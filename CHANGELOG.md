@@ -2,6 +2,15 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.3.0 (2026-12-08)
+
+Hand entry for enemies, and the faction names go blank.
+
+- New: a STAT BLOCK box in the action panel for any enemy.  Type its class, template, evasion, e-defense, speed, sensors, save, the four mech skills, weapons, and systems.  Press Enter and the TV card follows.  A lit box is your own value; clear it to go back to the roster or Foundry.  RESET STAT BLOCK clears them all.  Never sent to Foundry.
+- Together with MAX (HP, heat, structure, stress), ARMOR, and the name box, every number on an enemy card can now be typed by hand.
+- Lancers were already covered: NEW LANCER (BLANK), callsign, mech name, MAX, and ARMOR.
+- Changed: the three faction voices are now `<BLANK> (SWAGGER)`, `<BLANK> (PRO)`, and `<BLANK> (SOUNDS)`, and their name tags read `<BLANK>`.  The pirate skull is gone from cards and chatter.
+
 ## v0.2.0 (2026-12-08)
 
 Text scrub: the old campaign's words are gone.  `<BLANK>` marks text to write for the new campaign, and `<GLITCH>` marks the old NHP's chatter voice.

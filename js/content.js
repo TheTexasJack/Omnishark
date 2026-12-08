@@ -65,7 +65,7 @@
         ['heat', 'RUNNING HOT'], ['stress', 'LOST STRESS'], ['meltdown', 'MELTDOWN'], ['burn', 'ON FIRE'], ['cond', 'NEW CONDITION'],
         ['taunt', 'GLOATS AT TARGET'], ['kill', 'KILLED TARGET'], ['allyDown', 'FRIEND DOWN'],
         ['contact', 'FIGHT STARTS'], ['newContact', 'NEW CONTACT'], ['turn', 'TAKES A TURN'], ['round', 'NEW ROUND']],
-      voices: [['', 'VOICE: AUTO'], ['pirate', 'PIRATE'], ['merc', 'MERC'], ['horror', 'CREATURE'],
+      voices: [['', 'VOICE: AUTO'], ['pirate', '<BLANK> (SWAGGER)'], ['merc', '<BLANK> (PRO)'], ['horror', '<BLANK> (SOUNDS)'],
         ['ai', 'AI (COMP/CON or NHP)'], ['tac', 'TACNET'], ['glitch', '<GLITCH>']]
     },
 
@@ -73,11 +73,11 @@
       GLITCH: { tag: '<GLITCH>', icon: null, cls: 'glitch' },
       STATIC: { tag: '<GLITCH>', icon: null, cls: 'glitch', static: true },
       SYS: { tag: 'SYS', icon: null, cls: 'sys' },
-      // Pirates always sign with a skull.  Type field tags yourself, like "P1: Hey!"
-      PIRATE: { tag: 'PIRATE \u2620', icon: null, mark: '\u2620', cls: 'pirate' },
-      MERC: { tag: 'MERC', icon: null, mark: 'M', cls: 'merc' },
+      // Faction voices.  Names are <BLANK> until the campaign has its own factions.  Type field tags yourself, like "P1: Hey!"
+      PIRATE: { tag: '<BLANK>', icon: null, mark: '!', cls: 'pirate' },
+      MERC: { tag: '<BLANK>', icon: null, mark: 'M', cls: 'merc' },
       // Auto chatter voices (js/barks.js).  A line can carry its own name tag, like P2.
-      HORROR: { tag: 'UNKNOWN SIGNAL', icon: null, mark: '?', cls: 'horror' },
+      HORROR: { tag: '<BLANK>', icon: null, mark: '?', cls: 'horror' },
       TAC: { tag: 'TACNET', icon: null, mark: '+', cls: 'tac' },
       AI: { tag: 'COMP/CON', icon: null, mark: '\u25C8', cls: 'ai' }
     },

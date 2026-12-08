@@ -4,7 +4,7 @@
   'use strict';
   var OMS = root.OMS = root.OMS || {};
 
-  OMS.VERSION = '0.2.0';
+  OMS.VERSION = '0.3.0';
 
   OMS.CONFIG = {
     // The TV is drawn on a fixed stage, then scaled to fit the window.  16:9 for a 1080p TV.
@@ -107,6 +107,8 @@
       elevMax: 13,
       liveDefault: true,       // enemies start with LIVE on: their HP, heat, and structure on the TV follow the control page (Nathan's table, 12/5)
       armorMax: 10,            // highest ARMOR the GM can step a unit to
+      statMax: 99,             // STAT BLOCK: highest EVA, E-DEF, SPEED, SENSOR, or SAVE the GM can type
+      skillMin: -9, skillMax: 9,   // STAT BLOCK: range for HULL, AGILITY, SYSTEMS, ENGINEERING
       protoDefault: 'green',   // the P (protocol) light on each TV card: green, yellow, red, or off (hidden)
       tempMax: 99,             // highest TEMP HP (Lancer overshield) the GM can step to
       // ADD LANCER with NEW (BLANK): starting name and max values, all editable on the control page

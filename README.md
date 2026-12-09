@@ -8,7 +8,7 @@ It started as a copy of [OMNISCREEN](https://github.com/TheTexasJack/OmniScreen)
 
 ## Status
 
-*8 December 2026, v0.1.0.*  Setup in progress.  The engine works.  Campaign text from the old game is still being cleared out, and the shark look is on its way.  What is next: `docs/TASKS.md`.
+*9 December 2026, v0.6.3.*  In use at the Landsharks table.  The old campaign is cleared out, the shark logo and teal look are in, and enemies, pilots, briefs, and Idle text are all typed by hand on the control page.  What is next: `docs/TASKS.md`.
 
 ## Run it
 

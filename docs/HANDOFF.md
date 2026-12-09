@@ -14,9 +14,10 @@
 - v0.4.2: logo teal skin.  `--line-hi` and `--ok` are #00F0D8, glows use rgba(0,240,216,a), `--line` #145A5C, `--dim` #6FB2AD, in `css/display.css` and `css/control.css`.
 - v0.4.3: Mirrorsmoke flavor in `js/content.js`.  Speakers OPS, VEY, VALE, VASIK (company) and KADE, SIER, QUILL, ROOK (crew, class `crew`).  The ambient ship log is the MSMC Detachment 709 company log, and the banks are COMPANY NET and LANDSHARKS.  Lines are original, so never paste book text into them.
 - v0.4.4: EDIT IDLE TEXT.  Typed Idle words live in `state.idle` by key (list in `C.idleEdit`); `OMS.sync.idleText(s, key)` returns the typed word or the `js/content.js` default from `OMS.sync.idleDefaults`.  RESET SESSION keeps `state.idle`.
+- v0.5.0 and v0.6.0 (shared with OMNISCREEN): REPAIR cap for player Lancers (default 4, pips on the TV card, synced with Foundry's repairs) and DUPLICATE for an enemy already on the board.
+- v0.6.1 and v0.6.2: GM control credit at the bottom of the page reads "Created By:" with the PYRIC SEED wordmark only.
 - v0.6.3: shark identity done.  Wipe word CIRCLING..., `wipe.pauseMs` 0 and `bonkChance` 0, `hold.blink` false, `C.holdGags` empty (the shark is a plain logo).
-- Pyric Seed Software brand kit (guide v1.1) lives in `brand/pyric-seed/`: logo, wordmarks, color tokens, and the TeX Gyre Adventor fonts with their license texts (`GUST-FONT-LICENSE.txt`, `lppl.txt`).  Reference only.  The GM control credit shows only "Created By:" and `assets/pyric-seed-wordmark.png` (brand rule: logo and wordmark never pair).  `assets/pyric-seed-logo.svg` stays in the repo for other uses.
-- R.O.C.K. is still named on the HOLD and HARD CUT tooltips, the Blackout DRIFTS AWAY box, and in code comments.  That is the shark identity step.
+- Pyric Seed Software brand kit (guide v1.1) lives in `brand/pyric-seed/`: logo, wordmarks, color tokens, and the TeX Gyre Adventor fonts with their license texts (`GUST-FONT-LICENSE.txt`, `lppl.txt`).  Reference only.  The GM control credit shows only "Created By:" and `assets/pyric-seed-wordmark.png` (brand rule: logo and wordmark never pair).  The logo lives only in the kit (`brand/pyric-seed/assets/Logos/`).
 
 ## How to run it
 

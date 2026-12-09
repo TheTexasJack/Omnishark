@@ -2,7 +2,7 @@
 
 **Brand guide v1.1** · December 8, 2026
 
-Pyric Seed Software makes computer games and software tools: board-game-inspired games, table displays like OMNISCREEN and OMNISLATE, and small utilities.  This guide is the logo bible.  It covers which marks exist, how they are built, the colors and type behind them, and how to use them.
+Pyric Seed Software makes computer games and software tools: board-game-inspired games, table displays like OMNISCREEN and OMNISHARK, and small utilities.  This guide is the logo bible.  It covers which marks exist, how they are built, the colors and type behind them, and how to use them.
 
 The name joins fire and growth.  **Pyric** means "of fire."  **Seed** carries three meanings at once: fire-born seeds (lodgepole and jack pine cones stay sealed until fire opens them), the random seed that generates a game world, and the spark that starts something new.
 

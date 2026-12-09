@@ -2,6 +2,10 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.6.2 (2026-12-09)
+
+- Changed: the "Created By:" credit at the bottom of the GM control page shows only the words and the PYRIC SEED wordmark again.  The company logo came out, following the brand rule that the logo and the wordmark never sit together.
+
 ## v0.6.1 (2026-12-09)
 
 - Changed: the Pyric Seed company logo (the red flaming book with P, S, S, @) now sits next to the PYRIC SEED wordmark in the "Created By:" credit at the bottom of the GM control page.  It never shows on the TV.

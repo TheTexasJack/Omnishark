@@ -1,0 +1,34 @@
+<!-- @dsCard height=288 -->
+<style>
+  html, body { margin: 0; background: var(--surface); }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; background: var(--surface); }
+  .cover svg { position: absolute; left: 0; top: 0; }
+  .red { fill: var(--pyric-red); }
+  .orange { fill: var(--burnt-orange); }
+  .gold { fill: var(--harvest-gold); }
+  .deep { fill: var(--ink); }
+  .cut { fill: var(--surface); }
+  .sq { rx: var(--radius-none); }
+  .name { position: absolute; left: 40px; bottom: 64px; max-width: 440px; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 72px; line-height: 0.95; color: var(--ink); }
+  .tag { position: absolute; left: 40px; bottom: 36px; max-width: 440px; margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 13px; line-height: 1.4; color: var(--ink-muted); }
+</style>
+<div class="cover">
+  <svg width="960" height="288" viewBox="0 0 960 288" aria-hidden="true">
+    <!--
+      blocks: harvest-gold 48x192, burnt-orange 72x240, pyric-red 264x288, ink 96x144; sides are space-4 (48px) and space-3 (24px) multiples, corners radius-none
+      arrangement: a strip of unequal vertical bands hanging from the top edge, the red slab full height, the ink band bleeding off the right edge
+      pattern: stripes, from the "loud, bold, poster type" row, because the brand's wordmark is 1970s Sunset Stripes; four surface cuts across the red slab thickening downward like the stripes
+      scales: cut thickness space-1 (8px) and space-2 (16px), cut pitch space-3 (24px), bands on space-3 and space-4 multiples, radius-none
+    -->
+    <rect class="gold sq" x="480" y="0" width="48" height="192"/>
+    <rect class="orange sq" x="528" y="0" width="72" height="240"/>
+    <rect class="red sq" x="600" y="0" width="264" height="288"/>
+    <rect class="deep sq" x="864" y="0" width="96" height="144"/>
+    <rect class="cut sq" x="600" y="168" width="264" height="8"/>
+    <rect class="cut sq" x="600" y="192" width="264" height="8"/>
+    <rect class="cut sq" x="600" y="216" width="264" height="16"/>
+    <rect class="cut sq" x="600" y="240" width="264" height="16"/>
+  </svg>
+  <h1 class="name">Pyric Seed<br>Software</h1>
+  <p class="tag">Computer games and software tools.</p>
+</div>

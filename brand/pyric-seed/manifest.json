@@ -1,0 +1,119 @@
+{
+  "manifestVersion": 3,
+  "name": "Pyric Seed Software",
+  "namespace": "PyricSeed",
+  "files": [
+    "assets/Logos/README.md",
+    "assets/Wordmarks/README.md",
+    "fonts/texgyreadventor-bold.otf",
+    "fonts/texgyreadventor-regular.otf",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [],
+  "assetGroups": [
+    {
+      "name": "Wordmarks",
+      "tile": "l",
+      "order": [
+        "pyric-seed-wordmark-v1.0.svg",
+        "pyric-seed-wordmark-v1.0.png",
+        "pyric-seed-wordmark-v1.0-1024.png",
+        "pyric-seed-wordmark-dark-v1.0.svg",
+        "pyric-seed-wordmark-dark-v1.0.png",
+        "pyric-seed-wordmark-dark-v1.0-1024.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Wordmarks/pyric-seed-wordmark-v1.0.svg",
+          "id": "3c9896708bd594f95121fafd53b261c6"
+        },
+        {
+          "path": "assets/Wordmarks/pyric-seed-wordmark-v1.0.png",
+          "id": "2f297a5ca3528b8d6b51199f7cd224b1"
+        },
+        {
+          "path": "assets/Wordmarks/pyric-seed-wordmark-v1.0-1024.png",
+          "id": "6524cfe5fae14ee33d8fcdccdc482844"
+        },
+        {
+          "path": "assets/Wordmarks/pyric-seed-wordmark-dark-v1.0.svg",
+          "id": "b3abaa02f7887448df69bd4bc33ea0bf"
+        },
+        {
+          "path": "assets/Wordmarks/pyric-seed-wordmark-dark-v1.0.png",
+          "id": "15d85c0b5865ab664da83ba44a3234f0"
+        },
+        {
+          "path": "assets/Wordmarks/pyric-seed-wordmark-dark-v1.0-1024.png",
+          "id": "749810a11e062fd47e615ecdc46e0ffe"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Logos/pyric-seed-logo-pss-v1.1-1024.png": {
+        "store": "blob",
+        "id": "8e7abcc719287ceeb3b5897e6d6e9bb7",
+        "bytes": 111836,
+        "type": "image/png"
+      },
+      "assets/Logos/pyric-seed-logo-pss-v1.1-discord-1024.png": {
+        "store": "blob",
+        "id": "bac5530be7ccb4aa52238c5b89b699a8",
+        "bytes": 234717,
+        "type": "image/png"
+      },
+      "assets/Logos/pyric-seed-logo-pss-v1.1.png": {
+        "store": "blob",
+        "id": "3b6424b8f7f612885627aaff8e5d7a70",
+        "bytes": 329828,
+        "type": "image/png"
+      },
+      "assets/Logos/pyric-seed-logo-pss-v1.1.svg": {
+        "store": "blob",
+        "id": "9b8a1466a5fb937b2d0cd4761bd61e19",
+        "bytes": 30601,
+        "type": "image/svg+xml"
+      },
+      "assets/Wordmarks/pyric-seed-wordmark-dark-v1.0-1024.png": {
+        "store": "blob",
+        "id": "749810a11e062fd47e615ecdc46e0ffe",
+        "bytes": 66012,
+        "type": "image/png"
+      },
+      "assets/Wordmarks/pyric-seed-wordmark-dark-v1.0.png": {
+        "store": "blob",
+        "id": "15d85c0b5865ab664da83ba44a3234f0",
+        "bytes": 181340,
+        "type": "image/png"
+      },
+      "assets/Wordmarks/pyric-seed-wordmark-dark-v1.0.svg": {
+        "store": "blob",
+        "id": "b3abaa02f7887448df69bd4bc33ea0bf",
+        "bytes": 6900,
+        "type": "image/svg+xml"
+      },
+      "assets/Wordmarks/pyric-seed-wordmark-v1.0-1024.png": {
+        "store": "blob",
+        "id": "6524cfe5fae14ee33d8fcdccdc482844",
+        "bytes": 66071,
+        "type": "image/png"
+      },
+      "assets/Wordmarks/pyric-seed-wordmark-v1.0.png": {
+        "store": "blob",
+        "id": "2f297a5ca3528b8d6b51199f7cd224b1",
+        "bytes": 181287,
+        "type": "image/png"
+      },
+      "assets/Wordmarks/pyric-seed-wordmark-v1.0.svg": {
+        "store": "blob",
+        "id": "3c9896708bd594f95121fafd53b261c6",
+        "bytes": 6879,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 1236502
+  }
+}

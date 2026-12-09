@@ -1,0 +1,93 @@
+/* Pyric Seed Software — generated from tokens.json */
+:root, [data-theme="light"] {
+  --pyric-red: #fc2f2b; /* The mark's single ink and the wordmark letters.  Display use only on light grounds (3.5:1 on paper); 4.8:1 on night. */
+  --burnt-orange: #e8731e; /* Wordmark inner stripe.  Accent only (2.8:1 on paper). */
+  --harvest-gold: #f2b33d; /* Wordmark outer stripe and SOFTWARE on dark grounds.  Decoration only on light grounds (1.7:1 on paper); 9.7:1 on night. */
+  --walnut: #4a2c1a; /* SOFTWARE on light grounds and text on paper (11.7:1). */
+  --cream: #f6ebd3; /* Light panels and text on night (15.3:1). */
+  --paper: #fbf6ea; /* Light page ground. */
+  --night: #1d1410; /* Dark page ground. */
+  --surface: var(--paper); /* Page ground in each theme. */
+  --ink: var(--walnut); /* Body text on surface: 11.7:1 light, 15.3:1 dark. */
+  --ink-muted: #7a5a45; /* Secondary text and captions on surface: 5.8:1 light, 8.4:1 dark. */
+  --brand: var(--pyric-red); /* The brand color in both themes: the mark and display accents. */
+  --wordmark-software: var(--walnut); /* The SOFTWARE line of the wordmark: walnut on light grounds, harvest gold on dark grounds. */
+}
+[data-theme="dark"] {
+  --surface: var(--night);
+  --ink: var(--cream);
+  --ink-muted: #bfae93;
+  --brand: var(--pyric-red);
+  --wordmark-software: var(--harvest-gold);
+}
+:root {
+  --space-1: 8px; /* Tight gaps. */
+  --space-2: 16px; /* Default gap. */
+  --space-3: 24px; /* Panel padding. */
+  --space-4: 48px; /* Section gaps. */
+  --radius-none: 0px; /* Default: square panels and blocks. */
+  --radius-md: 12px; /* Rounded panels, echoing the wordmark's round stripe joins. */
+  --radius-pill: 9999px; /* Pills and tags. */
+  --mark-aspect: 0.765; /* Mark width is 0.765 times its height (895 by 1170 artboard). */
+  --mark-letter-height: 0.068; /* PSS@ letter cap height as a fraction of the mark's height. */
+  --mark-clear-space: 0.1; /* Clear space around the mark as a fraction of its height. */
+  --wordmark-aspect: 3.8; /* Wordmark artwork width is 3.8 times its height. */
+  --wordmark-stripe: 0.052; /* Width of each colored stripe, in C. */
+  --wordmark-halo: 0.229; /* Total stripe halo out from the letter edge, in C. */
+  --wordmark-clear-space: 0.5; /* Clear space around the wordmark, in C, measured from the gold stripe. */
+  --font-display: "TeX Gyre Adventor", "ITC Avant Garde Gothic", "URW Gothic", sans-serif;
+  --text-display: 700 64px/0.95 var(--font-display); /* Title cards and splash text, set in caps. */
+  --text-heading: 700 32px/1.1 var(--font-display); /* Section headings. */
+  --text-subhead: 700 20px/1.3 var(--font-display); /* Subheads and card titles. */
+  --text-body: 400 16px/1.5 var(--font-display); /* Body text in ink on surface. */
+  --text-caption: 400 13px/1.4 var(--font-display); /* Spaced caps labels that echo the wordmark's SOFTWARE line. */
+}
+.display {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.heading {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.subhead {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-display);
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+}
+@font-face {
+  font-family: "TeX Gyre Adventor";
+  src: url("fonts/texgyreadventor-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "TeX Gyre Adventor";
+  src: url("fonts/texgyreadventor-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

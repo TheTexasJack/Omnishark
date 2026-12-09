@@ -14,7 +14,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:none}
 body{color:var(--text);font-family:var(--f-mono);-webkit-font-smoothing:antialiased}
 
 .stage{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--bg);overflow:hidden}
-/* Screens switch instantly.  The fade, the HOLD, and the R.O.C.K. wipe sit on top (see the end of this file). */
+/* Screens switch instantly.  The fade, the HOLD, and the logo wipe sit on top (see the end of this file). */
 .screen{position:absolute;inset:0;visibility:hidden}
 .screen.on{visibility:visible}
 
@@ -250,7 +250,7 @@ body{color:var(--text);font-family:var(--f-mono);-webkit-font-smoothing:antialia
 .ck i.lk{width:26px;height:26px;border-radius:50%;border:3px solid var(--accent);display:block;background:rgba(255,176,0,.25)}
 .ck i.lk.on{border-color:#fff;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6)}
 
-/* ---------- Fade, HOLD, and the R.O.C.K. wipe ---------- */
+/* ---------- Fade, HOLD, and the logo wipe ---------- */
 .veil,.hold,.wipe{position:absolute;inset:0;background:#000;pointer-events:none}
 .veil{z-index:42;opacity:0;transition:opacity var(--fade) ease}
 .veil.on{opacity:1}

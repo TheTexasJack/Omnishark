@@ -272,7 +272,7 @@
     if (busy || !pending) return;
     var s = pending;
     pending = null;
-    if (s.hold) {            // the GM is setting up: keep R.O.C.K. on screen and draw nothing new
+    if (s.hold) {            // the GM is setting up: keep the logo on screen and draw nothing new
       OMS.fx.hold(true);
       state = s;
         return;

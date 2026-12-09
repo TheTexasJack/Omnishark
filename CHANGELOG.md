@@ -2,6 +2,10 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.6.3 (2026-12-09)
+
+- Changed: the last R.O.C.K. traces are gone.  The wipe word is CIRCLING..., and the shark logo swims straight through it with no pause and no bonk.  HOLD shows the logo floating in the corner with no blinking or gags.  The Blackout option reads LOGO FADES AWAY, and the HOLD and HARD CUT tooltips name the shark logo.  Code comments cleaned too.
+
 ## v0.6.2 (2026-12-09)
 
 - Changed: the "Created By:" credit at the bottom of the GM control page shows only the words and the PYRIC SEED wordmark again.  The company logo came out, following the brand rule that the logo and the wordmark never sit together.

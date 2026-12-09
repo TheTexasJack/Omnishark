@@ -156,9 +156,9 @@
     ],
 
     // ---------- HOLD and the logo wipe ----------
-    wipeWord: 'LOADING...',
+    wipeWord: 'CIRCLING...',
     holdStaged: 'STAGED',      // on the control page preview while the TV is held
-    holdGags: ['hop', 'spin', 'scoot', 'tilt', 'ping'],   // small idle bits on a long hold, picked at random
+    holdGags: [],   // the shark is a plain logo: no idle gags on a long hold
 
     // ---------- Takeovers ----------
     // Each type has its own look.  Hard cut skips the wipe (urgent alerts).  Auto is the default auto-return.

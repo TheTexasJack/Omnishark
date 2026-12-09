@@ -1,4 +1,4 @@
-/* OMNISHARK stage effects, TV side: the fade, the HOLD screen, and the R.O.C.K. wipe.
+/* OMNISHARK stage effects, TV side: the fade, the HOLD screen, and the logo wipe.
    display.js decides when to use them.  Every timing lives in js/config.js. */
 (function () {
   'use strict';
@@ -15,7 +15,7 @@
   function rand(a, b) { return a + Math.random() * (b - a); }
   function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
-  // ---------- Fade: black with a tiny R.O.C.K., so it never looks like a dropped signal ----------
+  // ---------- Fade: black with a tiny shark logo, so it never looks like a dropped signal ----------
   function veil(on) { $('veil').classList.toggle('on', on); }
 
   // ---------- HOLD ----------
@@ -26,6 +26,7 @@
     hold.blinkT = setTimeout(blink, rand(CFG.hold.blinkMinSeconds, CFG.hold.blinkMaxSeconds) * 1000);
   }
   function gag() {
+    if (!C.holdGags.length) return;   // a plain logo: no gags
     var r = $('holdRock'), g = pick(C.holdGags);
     C.holdGags.forEach(function (x) { r.classList.remove('gag-' + x); });
     void r.offsetWidth;
@@ -37,14 +38,14 @@
     hold.on = on;
     $('hold').classList.toggle('on', on);
     clearTimeout(hold.blinkT); clearTimeout(hold.gagT);
-    if (on) {
+    if (on && CFG.hold.blink) {
       hold.blinkT = setTimeout(blink, rand(CFG.hold.blinkMinSeconds, CFG.hold.blinkMaxSeconds) * 1000);
-      hold.gagT = setTimeout(gag, CFG.hold.gagAfterSeconds * 1000);
     }
+    if (on) hold.gagT = setTimeout(gag, CFG.hold.gagAfterSeconds * 1000);
   }
 
-  // ---------- The R.O.C.K. wipe ----------
-  // LOADING... comes up, he flies in from a corner, pauses, dashes through the letters
+  // ---------- The logo wipe ----------
+  // The word comes up, the logo swims in from a corner and straight through the letters
   // (they scatter), and leaves.  onMid runs on the blank, so the new screen is ready when the black lifts.
   function wipe(onMid, onDone) {
     var X = CFG.wipe, box = $('wipe'), word = $('wipeWord'), rock = $('wipeRock');
@@ -76,7 +77,7 @@
     var tf = function (p, rot) { return 'translate(' + p.x + 'px,' + p.y + 'px) scaleX(' + face + ') rotate(' + (rot || 0) + 'deg)'; };
 
     var t0 = X.fadeInMs, tPerch = t0 + X.enterMs, tDash = tPerch + X.pauseMs;
-    // Order of the letters as he meets them.
+    // Order of the letters as the logo meets them.
     var order = letters.slice();
     if (!fromLeft) order.reverse();
     var last = order[order.length - 1];
@@ -97,7 +98,7 @@
     } else kf[kf.length - 1].offset = 1;
     rock.animate(kf, { duration: total, easing: 'linear', fill: 'forwards' });
 
-    // Each letter scatters when he reaches it.
+    // Each letter scatters when the logo reaches it.
     var x0 = perch.x + size / 2, x1 = bonk ? dashTo.x + size / 2 : exitX + size / 2;
     order.forEach(function (s, i) {
       var r = s.getBoundingClientRect(), lx = ((r.left + r.right) / 2 - br.left) / k;
@@ -128,7 +129,7 @@
     }, total);
   }
 
-  // R.O.C.K. images for the fade and the hold.
+  // Shark logo images for the fade and the hold.
   ['veilRock', 'holdRock', 'wipeRock'].forEach(function (id) { $(id).src = ROCK; });
 
   OMS.fx = { veil: veil, hold: setHold, wipe: wipe, held: function () { return hold.on; } };

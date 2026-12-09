@@ -4,7 +4,7 @@
   'use strict';
   var OMS = root.OMS = root.OMS || {};
 
-  OMS.VERSION = '0.6.2';
+  OMS.VERSION = '0.6.3';
 
   OMS.CONFIG = {
     // The TV is drawn on a fixed stage, then scaled to fit the window.  16:9 for a 1080p TV.
@@ -18,10 +18,10 @@
 
     // Idle screen
     idle: {
-      rockSize: 400,         // px, R.O.C.K. token width on the stage
-      rockBobPx: 18,         // how far he floats up and down
+      rockSize: 400,         // px, shark logo width on the stage
+      rockBobPx: 18,         // how far the logo floats up and down
       rockBobSeconds: 4.2,   // one float cycle
-      rockLineSeconds: 8,    // how long each R.O.C.K. status line stays up
+      rockLineSeconds: 8,    // unused since v0.4.4 (the third logo line is typed)
       clockTickMs: 1000      // wall clock refresh
     },
 
@@ -129,29 +129,30 @@
     // and calls the link lost after staleSeconds with no answer.
     foundry: { pingMs: 3000, staleSeconds: 10, writeHoldMs: 2500 },   // writeHoldMs: after a change here, snapshots leave that field alone this long
 
-    // Screen changes.  Ordinary switches fade to black and back, with a tiny R.O.C.K. in the corner.
+    // Screen changes.  Ordinary switches fade to black and back, with a tiny shark logo in the corner.
     fade: { screenMs: 300, rockSize: 90 },
 
-    // The R.O.C.K. wipe: LOADING..., he enters from a corner, pauses, dashes through the letters, and leaves.
+    // The logo wipe: LOADING..., the logo swims in from a corner and cuts through the letters, and leaves.
     // Used into a takeover and on RELEASE.  The whole thing stays under 2 seconds.
     wipe: {
       fadeInMs: 120,      // black and the word come up
-      enterMs: 400,       // R.O.C.K. flies in from a corner
-      pauseMs: 220,       // he looks at the word
+      enterMs: 400,       // the logo swims in from a corner
+      pauseMs: 0,         // a plain logo: no pause to look at the word
       dashMs: 380,        // through the letters and off the screen
-      bonkMs: 320,        // extra time when he bonks the last letter
+      bonkMs: 320,        // extra time for a bonk (off in OMNISHARK)
       blankMs: 180,       // empty black before the new screen
       fadeOutMs: 260,     // new screen comes up
       rockSize: 200,      // px
-      bonkChance: 0.2,    // how often he bonks the last letter instead of clearing it
+      bonkChance: 0,      // a plain logo: it always swims clean through the letters
       scatterPx: [220, 520]   // how far a letter flies, min and max
     },
 
-    // HOLD: black with a small R.O.C.K. in the corner while the GM sets things up
+    // HOLD: black with a small shark logo in the corner while the GM sets things up
     hold: {
       rockSize: 120,          // px
       marginPx: 48,           // from the bottom-right corner
-      blinkMinSeconds: 3,     // his lights blink at random in this range
+      blink: false,           // the shark is a plain logo: no blinking lights
+      blinkMinSeconds: 3,     // lights blink at random (off) in this range
       blinkMaxSeconds: 7,
       gagAfterSeconds: 20,    // a long hold gets a small idle gag after this
       gagMinSeconds: 25,      // then one every so often in this range
@@ -164,7 +165,7 @@
       glitchMs: 900,            // <GLITCH> intrusion: how long the corruption runs before the work order slams in
       stampAutoSeconds: 4,      // default auto-return for a reveal stamp
       intrusionAutoSeconds: 8,  // default auto-return for a <GLITCH> intrusion
-      driftSeconds: 14,         // Blackout SIGNAL LOST: how long R.O.C.K. takes to drift away
+      driftSeconds: 14,         // Blackout SIGNAL LOST: how long the logo takes to fade away
       autoMaxSeconds: 120       // highest auto-return the control page accepts
     },
 

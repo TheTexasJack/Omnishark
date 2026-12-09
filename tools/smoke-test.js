@@ -48,7 +48,7 @@ for (const k of Object.keys(S.counters || {})) {
   check(c.min <= c.start && c.start <= c.max, `counter ${k}: min <= start <= max`);
 }
 for (const k of Object.keys(S.clocks || {})) check(S.clocks[k].segments > 0, `clock ${k} has segments`);
-check((C.rock && C.rock.lines || []).length > 0, 'R.O.C.K. has status lines');
+check((C.rock && C.rock.lines || []).length > 0, 'the logo has status lines');
 
 // ---------- Briefs ----------
 check((C.briefs || []).length > 0, 'at least one brief');
@@ -153,10 +153,10 @@ for (const p of C.takeoverPresets || []) {
   if (p.who) check(!!(C.speakers || {})[p.who], `preset "${p.label}" speaker exists`);
 }
 for (const b of C.takeoverBackdrops || []) if (b.src) check(fs.existsSync(path.join(ROOT, b.src)), `backdrop ${b.id} file exists`);
-check((C.holdGags || []).length > 0 && typeof C.wipeWord === 'string', 'HOLD gags and wipe word set');
+check(Array.isArray(C.holdGags) && typeof C.wipeWord === 'string' && C.wipeWord.length > 0, 'HOLD gag list and wipe word set (OMNISHARK: no gags, plain logo)');
 const WP = CFG.wipe || {};
 const wipeMs = WP.fadeInMs + WP.enterMs + WP.pauseMs + WP.dashMs + WP.bonkMs + WP.blankMs + WP.fadeOutMs;
-check(wipeMs <= 2000, `the R.O.C.K. wipe stays under 2 seconds, even with a bonk (${wipeMs} ms)`);
+check(wipeMs <= 2000, `the logo wipe stays under 2 seconds, even with a bonk (${wipeMs} ms)`);
 check(CFG.fade && CFG.fade.screenMs * 2 <= 2000, 'screen fade stays under 2 seconds');
 
 // ---------- Planetary scan ----------

@@ -2,6 +2,10 @@
 
 Every version gets an entry here, newest first.  Versions that reach testers also get a Discord release note in `docs/releases/`.
 
+## v0.6.1 (2026-12-09)
+
+- Changed: the Pyric Seed company logo (the red flaming book with P, S, S, @) now sits next to the PYRIC SEED wordmark in the "Created By:" credit at the bottom of the GM control page.  It never shows on the TV.
+
 ## v0.6.0 (2026-12-09)
 
 - New: DUPLICATE in the enemy row of the action panel.  It makes a fresh copy of the selected enemy right after it, with the next free number on the name (REEF STALKER, REEF STALKER 2, REEF STALKER 3).  The copy keeps everything typed by hand (stat block, max values, armor, tier, AI, field overrides) and starts at full HP with no heat, no conditions, unscanned, and not linked to Foundry.

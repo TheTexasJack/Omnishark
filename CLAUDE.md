@@ -30,6 +30,10 @@ The wall-TV screen for Jarrett's Lancer campaign, The Glasshouse Protocol (team 
 ## Sister projects
 
 - [TheTexasJack/OmniScreen](https://github.com/TheTexasJack/OmniScreen): the parent.  Read it for conventions and fixes worth porting.  Do not edit it from work in this repo.
+
+**Dual copies.**  OMNISHARK and OMNISCREEN are two copies of the same engine, each set up for one table: OMNISHARK for Jarrett's Landsharks table, OMNISCREEN for Nathan's own table.  Keep the shared code aligned, so the two differ only in skin and campaign content.  When a change touches shared mechanics in either copy, consider it for the other one too, and note it in that repo's TASKS.md.
+
+**Planned from OMNISCREEN.**  The phone interface, local server, dice roller, and Burn stack work is planned in OMNISCREEN's [docs/PLAN-PHONE.md](https://github.com/TheTexasJack/OmniScreen/blob/main/docs/PLAN-PHONE.md).  It gets built and tested in OMNISCREEN first, then ported here as Phase 4.  Don't start it here on its own.
 - [TheTexasJack/omnislate](https://github.com/TheTexasJack/omnislate): source of the planetary scan worlds.  Read only.
 
 ## Safety

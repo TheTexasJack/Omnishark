@@ -68,6 +68,34 @@
       cb.units.push(enemyUnit({ ref: ref, label: label }, cb.nextId++));
     },
 
+    // DUPLICATE: a fresh copy of an enemy already on the board, placed right after it.  Keeps everything typed
+    // by hand (name, stat block, max values, armor, tier, AI, field overrides) and starts at full HP, no heat,
+    // no conditions, not acted, not scanned, and not linked to Foundry.  The name gets the next free number.
+    duplicate: function (cb, u) {
+      var c = JSON.parse(JSON.stringify(u)), used = {};
+      cb.units.forEach(function (x) { used[x.label] = true; });
+      var m = /^(.*?)(\s*)(\d+)$/.exec(u.label), base = m ? m[1] : u.label, sep = m ? m[2] : ' ', n = m ? Number(m[3]) + 1 : 2;
+      while (used[base + sep + n]) n++;
+      c.label = base + sep + n;
+      c.uid = 'e' + cb.nextId++ + '-' + (u.ref || 'copy');
+      ['fkey', 'fcond', 'snap', 'actOrder', 'overshield', 'intel'].forEach(function (k) { delete c[k]; });
+      c.acted = c.active = c.destroyed = c.hidden = false;
+      c.cond = [];
+      c.mitosis = false;
+      c.reveal = 0;
+      c.live = !!OMS.CONFIG.combat.liveDefault;
+      var mx = this.maxes(c);
+      c.hp = mx.hp; c.heat = 0; c.structure = mx.structure; c.stress = mx.stress;
+      // Goes after the last card of the same name family, so copies stay in number order.
+      var at = cb.units.indexOf(u);
+      cb.units.forEach(function (x, i) {
+        var mm = /^(.*?)(\s*)(\d+)$/.exec(x.label);
+        if (i > at && x.side === 'enemy' && (x.label === base || (mm && mm[1] === base))) at = i;
+      });
+      cb.units.splice(at + 1, 0, c);
+      return c;
+    },
+
     // Stat blocks.  The roster wins.  A card made from Foundry that the roster doesn't know uses what Foundry sent.
     // Tier shown for an enemy: Foundry's tier marker (or the GM's T# button) wins over the stat block.
     tier: function (u) { return u.ftier || this.enemyData(u).tier; },

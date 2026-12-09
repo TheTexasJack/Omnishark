@@ -537,6 +537,12 @@
     r3.appendChild(P.dead);
     P.hide = btn('HIDE FROM TV', 'sm', act(function (u) { u.hidden = !u.hidden; }));
     r3.appendChild(P.hide);
+    r3.appendChild(btn('DUPLICATE', 'sm', function () {
+      var u = selected();
+      if (!u || u.side !== 'enemy') return;
+      sel = K.duplicate(S().combat, u).uid;
+      api.commit();
+    }));
     P.enemy.appendChild(r3);
     buildStatBlock(P.enemy);
     P.intel = el('input', 'intel');
